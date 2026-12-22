@@ -92,5 +92,9 @@
   "warnings": [
     "Changes are candidates. Check each source page; missing OCR text is not proof of removal."
   ],
-  "scope": "Explicit dimensions, materials and tolerances with matching labels; no geometric drawing comparison."
+  "scope": "Explicit dimensions, materials and tolerances with matching labels; no geometric drawing comparison.",
+  "source_sha256": {
+    "before": "ef6c4a6b224f99b9d581db1c4c1e83b14ead9929cd931204edbbd3acaafef093",
+    "after": "91b4ad5e3ce92ec70c2ad4037453e49ceb99e3147f4f7a51febdc57c999368ae"
+  }
 }

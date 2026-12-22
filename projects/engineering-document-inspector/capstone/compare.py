@@ -1,6 +1,7 @@
 """Compare explicit candidate values across two local engineering documents."""
 
 from pathlib import Path
+import hashlib
 
 from inspector import inspect_pdf
 
@@ -70,4 +71,9 @@ def compare_pdfs(before_path: str | Path, after_path: str | Path,
         raise ValueError("Auto deskew requires OCR")
     before = inspect_pdf(before_path, use_ocr=use_ocr, auto_deskew=auto_deskew)
     after = inspect_pdf(after_path, use_ocr=use_ocr, auto_deskew=auto_deskew)
-    return compare_results(before, after)
+    result = compare_results(before, after)
+    result["source_sha256"] = {
+        "before": hashlib.sha256(Path(before_path).read_bytes()).hexdigest(),
+        "after": hashlib.sha256(Path(after_path).read_bytes()).hexdigest(),
+    }
+    return result

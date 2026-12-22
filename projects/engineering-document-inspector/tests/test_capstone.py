@@ -6,6 +6,7 @@ import tempfile
 import unittest
 
 from capstone.compare import compare_results, compare_pdfs
+from capstone.review import review_file, review_result
 from sample.make_revision_pair import generate
 
 
@@ -13,6 +14,57 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class CapstoneTests(unittest.TestCase):
+    def test_human_review_records_explicit_decisions_and_preserves_inputs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            before, after = generate(root)
+            comparison = root / "comparison.json"
+            comparison.write_text(json.dumps(compare_pdfs(before, after)), encoding="utf-8")
+            original = comparison.read_bytes()
+            answers = iter(["c", "Checked both printed lengths", "", "r", "Tolerance label mismatched"])
+            out = root / "reviewed.json"
+            reviewed = review_file(comparison, before, after, out,
+                                   ask=lambda _: next(answers), show=lambda _: None)
+            decisions = {x["label"]: x["decision"] for x in reviewed["comparisons"]}
+            self.assertEqual(decisions, {"overall length": "evidence_confirmed",
+                                         "width": "unresolved", "material": "not_reviewed",
+                                         "general tolerance": "candidate_rejected"})
+            self.assertEqual(comparison.read_bytes(), original)
+            self.assertEqual(json.loads(out.read_text(encoding="utf-8"))["comparison_sha256"],
+                             reviewed["comparison_sha256"])
+            with self.assertRaises(FileExistsError):
+                review_file(comparison, before, after, out, ask=lambda _: "", show=lambda _: None)
+
+    def test_review_rejects_changed_pdf_and_missing_note(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            before, after = generate(root)
+            result = compare_pdfs(before, after)
+            answers = iter(["c", "", "", ""])
+            reviewed = review_result(result, ask=lambda _: next(answers), show=lambda _: None)
+            self.assertEqual(reviewed["comparisons"][0]["decision"], "unresolved")
+            comparison = root / "comparison.json"
+            comparison.write_text(json.dumps(result), encoding="utf-8")
+            after.write_bytes(after.read_bytes() + b"changed")
+            with self.assertRaisesRegex(ValueError, "changed since comparison"):
+                review_file(comparison, before, after, root / "reviewed.json",
+                            ask=lambda _: "", show=lambda _: None)
+
+    def test_review_cli_defaults_all_unchecked_findings_to_unresolved(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            before, after = generate(root)
+            comparison, output = root / "comparison.json", root / "reviewed.json"
+            comparison.write_text(json.dumps(compare_pdfs(before, after)), encoding="utf-8")
+            completed = subprocess.run([sys.executable, "-m", "capstone.review", str(comparison),
+                                        "--before", str(before), "--after", str(after),
+                                        "--out", str(output)], input="\n\n\n", cwd=ROOT,
+                                       capture_output=True, text=True, check=True)
+            saved = json.loads(output.read_text(encoding="utf-8"))
+            self.assertEqual([x["decision"] for x in saved["comparisons"]],
+                             ["unresolved", "unresolved", "not_reviewed", "unresolved"])
+            self.assertIn("Saved", completed.stdout)
+
     def test_real_pdf_extraction_comparison_is_conservative(self):
         with tempfile.TemporaryDirectory() as directory:
             before, after = generate(Path(directory))

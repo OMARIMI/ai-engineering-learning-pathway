@@ -6,5 +6,6 @@ __pycache__/
 /candidates.json
 /reviewed.json
 /comparison.json
+/reviewed_comparison.json
 /auto_deskew_example.json
 /real_*.json

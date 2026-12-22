@@ -1,0 +1,104 @@
+{
+  "before_file": "revision_before.pdf",
+  "after_file": "revision_after.pdf",
+  "source_sha256": {
+    "before": "ef6c4a6b224f99b9d581db1c4c1e83b14ead9929cd931204edbbd3acaafef093",
+    "after": "91b4ad5e3ce92ec70c2ad4037453e49ceb99e3147f4f7a51febdc57c999368ae"
+  },
+  "comparisons": [
+    {
+      "category": "dimensions",
+      "label": "overall length",
+      "status": "candidate_change",
+      "before": [
+        {
+          "value": "120 mm",
+          "page": 1,
+          "supporting_text": "Overall length: 120 mm",
+          "confidence": null,
+          "unit": "mm"
+        }
+      ],
+      "after": [
+        {
+          "value": "125 mm",
+          "page": 1,
+          "supporting_text": "Overall length: 125 mm",
+          "confidence": null,
+          "unit": "mm"
+        }
+      ],
+      "review_required": true,
+      "decision": "unresolved",
+      "review_note": null
+    },
+    {
+      "category": "dimensions",
+      "label": "width",
+      "status": "one_sided_evidence",
+      "before": [
+        {
+          "value": "80 mm",
+          "page": 1,
+          "supporting_text": "Width: 80 mm",
+          "confidence": null,
+          "unit": "mm"
+        }
+      ],
+      "after": null,
+      "review_required": true,
+      "decision": "unresolved",
+      "review_note": null
+    },
+    {
+      "category": "materials",
+      "label": "material",
+      "status": "same_value",
+      "before": [
+        {
+          "value": "Aluminum 6061-T6",
+          "page": 1,
+          "supporting_text": "Material: Aluminum 6061-T6",
+          "confidence": null
+        }
+      ],
+      "after": [
+        {
+          "value": "Aluminum 6061-T6",
+          "page": 1,
+          "supporting_text": "Material: Aluminum 6061-T6",
+          "confidence": null
+        }
+      ],
+      "review_required": false,
+      "decision": "not_reviewed",
+      "review_note": null
+    },
+    {
+      "category": "tolerances",
+      "label": "general tolerance",
+      "status": "candidate_change",
+      "before": [
+        {
+          "value": "+/-0.2 mm",
+          "page": 1,
+          "supporting_text": "General tolerance: +/-0.2 mm",
+          "confidence": null
+        }
+      ],
+      "after": [
+        {
+          "value": "+/-0.1 mm",
+          "page": 1,
+          "supporting_text": "General tolerance: +/-0.1 mm",
+          "confidence": null
+        }
+      ],
+      "review_required": true,
+      "decision": "unresolved",
+      "review_note": null
+    }
+  ],
+  "warning": "Evidence confirmation is a human transcription check, not engineering approval. One-sided evidence is not proof of removal.",
+  "comparison_sha256": "2ffc50766677b55e6b5120edb899b3eb06906db797f46928672f9fcc0bae0de8"
+}

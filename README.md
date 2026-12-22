@@ -11,7 +11,7 @@ My goal is not just to collect certificates. My goal is to build evidence that I
 - Foundations: Module 1 complete
 - Completed build progress: Model comparison, sensor data analysis, structured extraction, deterministic tool use, local RAG, and MCP server development
 - Current learning area: portfolio cleanup, evidence preservation, and next-module planning
-- Latest build: Engineering Revision Audit first milestone
+- Latest build: Engineering Revision Audit comparison and evidence review milestones
 - Status: Active portfolio, growing through tested projects and honest evaluation
 
 ## What This Portfolio Shows
@@ -64,7 +64,7 @@ Certificate files are stored in [`certificates/`](certificates/).
 | AI Engineering Learning Pathway Portfolio | Module 1 foundations complete | Git/GitHub setup, certificate evidence, safe public portfolio structure, learning reflection |
 | [Model Compare Lab](https://github.com/OMARIMI/model-compare-lab) | Complete | Same-prompt AI comparison, CLI workflow, saved cases, scoring rubric, failure handling, automated tests |
 | [Sensor Data Analyzer CLI](https://github.com/OMARIMI/sensor-data-analyzer-cli) | Complete - 13/13 tests | CSV validation, configurable thresholds, deterministic statistics, JSON reports, saved/live public HTTP data, and documented success/failure demos |
-| [Engineering Revision Audit](projects/engineering-document-inspector/capstone/) | Module 10 first milestone | Two-PDF candidate change comparison with page evidence and human review flags; 35 automated tests in the shared project |
+| [Engineering Revision Audit](projects/engineering-document-inspector/capstone/) | Module 10 in progress | Two-PDF candidate change comparison, source hashes, and human evidence review; 38 automated tests in the shared project |
 | [Engineering Document Inspector](projects/engineering-document-inspector/) | Built and evaluated - 23/23 tests | Local PDF/image OCR, evidence-linked JSON, null missing fields, human review, 17/20 exact synthetic scan cases |
 | [Engineering Spec Extractor](https://github.com/OMARIMI/engineering-spec-extractor) | Built and evaluated | Structured engineering data extraction, missing-value handling with `null`, automated tests, 20-case evaluation with 93.75% field accuracy |
 | [Week 5 LangChain Engineering Calculator](https://github.com/OMARIMI/week5-langchain-engineering-calculator) | Built and evaluated | Local LLM tool selection, deterministic engineering calculations, validation, audit logs, 15/15 pytest and 15/15 scenario evaluation |

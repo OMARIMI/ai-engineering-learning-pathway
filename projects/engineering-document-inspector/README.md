@@ -105,7 +105,7 @@ On a local CAD drawing, the selectable text used diameter and length shorthand w
 
 ## Module 10 capstone milestone
 
-The [Engineering Revision Audit](capstone/README.md) now compares two local PDF versions by explicit category and label, keeping both source values, pages, and supporting text. The included fictional revision pair demonstrates candidate changes, unchanged material, and a one-sided field that needs review. Run `python -m capstone sample/revision_before.pdf sample/revision_after.pdf` from the project root. This is the **first milestone**, not a finished or approved engineering change review.
+The [Engineering Revision Audit](capstone/README.md) compares two local PDF versions by explicit category and label, keeping both source values, pages, and supporting text. A separate interactive reviewer verifies that the original PDFs match their saved hashes and records confirmed evidence, rejected candidates, or unresolved findings without overwriting the comparison. The fictional revision pair demonstrates candidate changes, unchanged material, and one-sided evidence. This is an **in-progress capstone**, not an approved engineering change review.
 
 ## Test
 
