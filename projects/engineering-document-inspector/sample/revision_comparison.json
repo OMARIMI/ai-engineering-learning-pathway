@@ -1,0 +1,96 @@
+{
+  "before_file": "revision_before.pdf",
+  "after_file": "revision_after.pdf",
+  "before_page_count": 1,
+  "after_page_count": 1,
+  "comparisons": [
+    {
+      "category": "dimensions",
+      "label": "overall length",
+      "status": "candidate_change",
+      "before": [
+        {
+          "value": "120 mm",
+          "page": 1,
+          "supporting_text": "Overall length: 120 mm",
+          "confidence": null,
+          "unit": "mm"
+        }
+      ],
+      "after": [
+        {
+          "value": "125 mm",
+          "page": 1,
+          "supporting_text": "Overall length: 125 mm",
+          "confidence": null,
+          "unit": "mm"
+        }
+      ],
+      "review_required": true
+    },
+    {
+      "category": "dimensions",
+      "label": "width",
+      "status": "one_sided_evidence",
+      "before": [
+        {
+          "value": "80 mm",
+          "page": 1,
+          "supporting_text": "Width: 80 mm",
+          "confidence": null,
+          "unit": "mm"
+        }
+      ],
+      "after": null,
+      "review_required": true
+    },
+    {
+      "category": "materials",
+      "label": "material",
+      "status": "same_value",
+      "before": [
+        {
+          "value": "Aluminum 6061-T6",
+          "page": 1,
+          "supporting_text": "Material: Aluminum 6061-T6",
+          "confidence": null
+        }
+      ],
+      "after": [
+        {
+          "value": "Aluminum 6061-T6",
+          "page": 1,
+          "supporting_text": "Material: Aluminum 6061-T6",
+          "confidence": null
+        }
+      ],
+      "review_required": false
+    },
+    {
+      "category": "tolerances",
+      "label": "general tolerance",
+      "status": "candidate_change",
+      "before": [
+        {
+          "value": "+/-0.2 mm",
+          "page": 1,
+          "supporting_text": "General tolerance: +/-0.2 mm",
+          "confidence": null
+        }
+      ],
+      "after": [
+        {
+          "value": "+/-0.1 mm",
+          "page": 1,
+          "supporting_text": "General tolerance: +/-0.1 mm",
+          "confidence": null
+        }
+      ],
+      "review_required": true
+    }
+  ],
+  "warnings": [
+    "Changes are candidates. Check each source page; missing OCR text is not proof of removal."
+  ],
+  "scope": "Explicit dimensions, materials and tolerances with matching labels; no geometric drawing comparison."
+}

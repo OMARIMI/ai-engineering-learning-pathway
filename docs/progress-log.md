@@ -1,5 +1,13 @@
 # Progress Log
 
+## 2026-12-22
+
+Started the Module 10 Engineering Revision Audit capstone first milestone. It compares explicit labeled fields across two local PDF versions, preserves page evidence, and flags one-sided or ambiguous findings for human review. Added a fictional revision pair and tests. The shared Inspector project passed 35 tests. The capstone is not complete.
+
+Module 9 reproducibility evidence: 17/20 to 19/20 exact cases with optional pixel deskew on an exploratory synthetic set; on a separate 16-case synthetic holdout, 8/16 to 12/16 exact with zero regressions. All +6-degree holdout scans missed exact match. A private real-document check found explicit CAD shorthand and a handwritten worksheet without dependable OCR fields; no real-document accuracy score is claimed. Private PDFs and results were not published.
+
+Next step: add a human decision record and evaluate verified revision examples.
+
 ## 2026-10-04
 
 Completed the Module 6 Engineering MCP Toolkit and published it to GitHub.

@@ -12,11 +12,11 @@ The goal is to become a strong young AI engineering builder, not just a course c
 
 ## Current Position
 
-- Active area: post-Module 6 portfolio evidence and next-module planning
-- Latest completed build: Engineering MCP Toolkit
-- Current status: Module 6 MCP project complete with 23/23 tests and live MCP stdio verification
-- Current evidence: public GitHub repository published for Engineering MCP Toolkit
-- Next evidence needed: stronger portfolio writeups, screenshots, run logs, and next-module project plan
+- Active area: Module 10 capstone first milestone
+- Latest completed research checkpoint: Module 9 OCR experiment, including a separate 16-case synthetic holdout
+- Current status: Engineering Revision Audit compares two local PDFs conservatively; capstone is in progress
+- Evidence: 35 passing tests, fictional revision pair, case-level OCR reports, and documented limitations
+- Next evidence needed: human approval workflow and evaluation on verified revision cases
 
 ## Module Themes
 
