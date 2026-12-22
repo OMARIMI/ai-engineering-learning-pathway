@@ -30,6 +30,26 @@ JPEG = ROOT / "sample" / "illustrated_bracket.jpg"
 
 
 class InspectorTests(unittest.TestCase):
+    def test_cad_shorthand_requires_explicit_page_unit(self):
+        import pymupdf
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "cad.pdf"
+            with pymupdf.open() as pdf:
+                page = pdf.new_page()
+                page.insert_text((60, 80), "DIA 2.500 x 3.250 LONG")
+                page.insert_text((60, 110), "ALL DIMENSIONS IN INCHES.")
+                pdf.save(path)
+            result = inspect_pdf(path)
+            self.assertEqual([(x["value"], x["label"], x["unit"])
+                              for x in result["fields"]["dimensions"]],
+                             [("2.500", "diameter", "in"), ("3.250", "length", "in")])
+            self.assertEqual(validate_result(result), [])
+            with pymupdf.open() as pdf:
+                page = pdf.new_page()
+                page.insert_text((60, 80), "DIA 2.500 x 3.250 LONG")
+                pdf.save(Path(tmp) / "no_units.pdf")
+            self.assertIsNone(inspect_pdf(Path(tmp) / "no_units.pdf")["fields"]["dimensions"])
+
     def test_png_input_uses_real_local_ocr_and_validates(self):
         if find_tesseract() is None:
             self.skipTest("Real OCR requires locally installed Tesseract")

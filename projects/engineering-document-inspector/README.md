@@ -99,6 +99,10 @@ An [experimental automatic tilt detector](research/AUTO_DESKEW_REPORT.md) now ch
 
 A [separate synthetic holdout](research/HOLDOUT_REPORT.md) with 16 new image-only part sheets scored 8/16 exact at baseline and 12/16 with the unchanged detector. All four +6 degree sheets failed exact match; the detector only considers -4, 0, and +4. This is not evidence of accuracy on real scans or engineering drawing geometry.
 
+## Private real-document check
+
+On a local CAD drawing, the selectable text used diameter and length shorthand with a separate page-wide inch note. The parser now records the visible numbers with unit `in`, page, and combined supporting text **only when the page explicitly provides that unit note**. Without an explicit page unit, bare CAD numbers are left unfilled. A synthetic fixture uses `DIA 2.500 x 3.250 LONG` to test this rule. On a separate handwritten worksheet, local OCR returned no dependable measurements, so the fields remain `null`. The private examples and extracted results are not included in the repository, and no accuracy score is claimed without verified ground truth. Compare all CAD callouts and OCR candidates to the original before use.
+
 ## Test
 
 ```powershell

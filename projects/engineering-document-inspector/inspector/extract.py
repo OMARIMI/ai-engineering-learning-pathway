@@ -27,6 +27,9 @@ MODEL_LABEL = re.compile(r"^\s*((?:model(?:\s*(?:number|no\.?))?|part\s*(?:numbe
 RATING_LABEL = re.compile(r"^\s*((?:(?:voltage|current|power|input|output)\s+)?rating|voltage|current|power)\s*:\s*(.*?)\s*$", re.IGNORECASE)
 WARNING_LABEL = re.compile(r"^\s*(warning|caution|danger)\s*:\s*(.*?)\s*$", re.IGNORECASE)
 RATING_UNIT = re.compile(r"(?<![A-Za-z])(?:VAC|VDC|kW|mA|V|A|W|Hz)(?![A-Za-z])", re.IGNORECASE)
+PAGE_UNITS = re.compile(r"ALL\s+DIMENSIONS\s+IN\s+(INCHES|MILLIMETERS|MILLIMETRES|MM)\b", re.IGNORECASE)
+CAD_DIAMETER = re.compile(r"\bDIA(?:METER)?\.?\s*(\d+(?:\.\d+)?)\b", re.IGNORECASE)
+CAD_LENGTH = re.compile(r"\bX\s*(\d+(?:\.\d+)?)\s*(LONG|THICK)\b", re.IGNORECASE)
 
 
 def _add(items: list[dict], value: str, page: int, line: str,
@@ -115,6 +118,10 @@ def inspect_pdf(
         if include_text:
             visible_text.append({"page": page_number, "text": text})
 
+        page_unit_match = PAGE_UNITS.search(text)
+        page_unit = ("in" if page_unit_match and page_unit_match.group(1).upper() == "INCHES"
+                     else "mm" if page_unit_match else None)
+
         incomplete_tolerance = False
         for raw_line in text.splitlines():
             line = " ".join(raw_line.split())
@@ -171,6 +178,16 @@ def inspect_pdf(
                 unit = re.search(r'(mm|cm|inches|inch|in|m|")$', match.group(), re.IGNORECASE)
                 _add(found["dimensions"], match.group(), page_number, line,
                      unit=unit.group() if unit else None)
+
+            if page_unit and "DIA" in line.upper():
+                evidence = f"{line} | {page_unit_match.group()}"
+                for match in CAD_DIAMETER.finditer(line):
+                    _add(found["dimensions"], match.group(1), page_number,
+                         evidence, label="diameter", unit=page_unit)
+                for match in CAD_LENGTH.finditer(line):
+                    label = "length" if match.group(2).upper() == "LONG" else "thickness"
+                    _add(found["dimensions"], match.group(1), page_number,
+                         evidence, label=label, unit=page_unit)
 
         if method == "ocr":
             for entries in found.values():
