@@ -4,6 +4,14 @@ This folder tracks project summaries and evidence links.
 
 ## Completed Projects
 
+### Engineering Document Inspector
+
+- Project: [Module 8 source and samples](engineering-document-inspector/)
+- Status: 23/23 tests and 17/20 exact matches on synthetic printed scans
+- Purpose: inspect one local PDF or image for dimensions, materials, tolerances, ratings, models, and warning text, with page evidence and null for missing fields
+- Limitation: rotated and faint scans can be misread; image-only drawing geometry is not reliably interpreted
+
+
 ### Engineering MCP Toolkit
 
 - Repository: [OMARIMI/engineering-mcp-toolkit](https://github.com/OMARIMI/engineering-mcp-toolkit)

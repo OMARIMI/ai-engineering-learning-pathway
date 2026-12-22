@@ -1,0 +1,38 @@
+{
+  "source_file": "sample_spec.pdf",
+  "page_count": 2,
+  "fields": {
+    "dimensions": [
+      {
+        "value": "120 mm",
+        "page": 1,
+        "supporting_text": "Overall length: 120 mm"
+      },
+      {
+        "value": "80 mm",
+        "page": 1,
+        "supporting_text": "Width: 80 mm"
+      },
+      {
+        "value": "Ø8 mm",
+        "page": 2,
+        "supporting_text": "Hole diameter: Ø8 mm"
+      }
+    ],
+    "materials": [
+      {
+        "value": "Aluminum 6061-T6",
+        "page": 1,
+        "supporting_text": "Material: Aluminum 6061-T6"
+      }
+    ],
+    "tolerances": [
+      {
+        "value": "±0.2 mm",
+        "page": 2,
+        "supporting_text": "General tolerance: ±0.2 mm"
+      }
+    ]
+  },
+  "warnings": []
+}

@@ -1,0 +1,360 @@
+{
+  "cases": [
+    {
+      "file": "cases/mounting_plate_clear.pdf",
+      "part": "mounting_plate",
+      "condition": "clear",
+      "expected": {
+        "dimensions": [
+          "120 mm",
+          "80 mm",
+          "8 mm"
+        ],
+        "materials": [
+          "Aluminum 6061-T6"
+        ],
+        "tolerances": [
+          "+/-0.2 mm"
+        ]
+      }
+    },
+    {
+      "file": "cases/mounting_plate_dim.pdf",
+      "part": "mounting_plate",
+      "condition": "dim",
+      "expected": {
+        "dimensions": [
+          "120 mm",
+          "80 mm",
+          "8 mm"
+        ],
+        "materials": [
+          "Aluminum 6061-T6"
+        ],
+        "tolerances": [
+          "+/-0.2 mm"
+        ]
+      }
+    },
+    {
+      "file": "cases/mounting_plate_blurred.pdf",
+      "part": "mounting_plate",
+      "condition": "blurred",
+      "expected": {
+        "dimensions": [
+          "120 mm",
+          "80 mm",
+          "8 mm"
+        ],
+        "materials": [
+          "Aluminum 6061-T6"
+        ],
+        "tolerances": [
+          "+/-0.2 mm"
+        ]
+      }
+    },
+    {
+      "file": "cases/mounting_plate_rotated.pdf",
+      "part": "mounting_plate",
+      "condition": "rotated",
+      "expected": {
+        "dimensions": [
+          "120 mm",
+          "80 mm",
+          "8 mm"
+        ],
+        "materials": [
+          "Aluminum 6061-T6"
+        ],
+        "tolerances": [
+          "+/-0.2 mm"
+        ]
+      }
+    },
+    {
+      "file": "cases/steel_shaft_clear.pdf",
+      "part": "steel_shaft",
+      "condition": "clear",
+      "expected": {
+        "dimensions": [
+          "75 mm",
+          "12 mm"
+        ],
+        "materials": [
+          "Steel 1018"
+        ],
+        "tolerances": [
+          "+/-0.1 mm"
+        ]
+      }
+    },
+    {
+      "file": "cases/steel_shaft_dim.pdf",
+      "part": "steel_shaft",
+      "condition": "dim",
+      "expected": {
+        "dimensions": [
+          "75 mm",
+          "12 mm"
+        ],
+        "materials": [
+          "Steel 1018"
+        ],
+        "tolerances": [
+          "+/-0.1 mm"
+        ]
+      }
+    },
+    {
+      "file": "cases/steel_shaft_blurred.pdf",
+      "part": "steel_shaft",
+      "condition": "blurred",
+      "expected": {
+        "dimensions": [
+          "75 mm",
+          "12 mm"
+        ],
+        "materials": [
+          "Steel 1018"
+        ],
+        "tolerances": [
+          "+/-0.1 mm"
+        ]
+      }
+    },
+    {
+      "file": "cases/steel_shaft_rotated.pdf",
+      "part": "steel_shaft",
+      "condition": "rotated",
+      "expected": {
+        "dimensions": [
+          "75 mm",
+          "12 mm"
+        ],
+        "materials": [
+          "Steel 1018"
+        ],
+        "tolerances": [
+          "+/-0.1 mm"
+        ]
+      }
+    },
+    {
+      "file": "cases/brass_spacer_clear.pdf",
+      "part": "brass_spacer",
+      "condition": "clear",
+      "expected": {
+        "dimensions": [
+          "24 mm",
+          "10 mm",
+          "4 mm"
+        ],
+        "materials": [
+          "Brass C360"
+        ],
+        "tolerances": [
+          "+/-0.1 mm"
+        ]
+      }
+    },
+    {
+      "file": "cases/brass_spacer_dim.pdf",
+      "part": "brass_spacer",
+      "condition": "dim",
+      "expected": {
+        "dimensions": [
+          "24 mm",
+          "10 mm",
+          "4 mm"
+        ],
+        "materials": [
+          "Brass C360"
+        ],
+        "tolerances": [
+          "+/-0.1 mm"
+        ]
+      }
+    },
+    {
+      "file": "cases/brass_spacer_blurred.pdf",
+      "part": "brass_spacer",
+      "condition": "blurred",
+      "expected": {
+        "dimensions": [
+          "24 mm",
+          "10 mm",
+          "4 mm"
+        ],
+        "materials": [
+          "Brass C360"
+        ],
+        "tolerances": [
+          "+/-0.1 mm"
+        ]
+      }
+    },
+    {
+      "file": "cases/brass_spacer_rotated.pdf",
+      "part": "brass_spacer",
+      "condition": "rotated",
+      "expected": {
+        "dimensions": [
+          "24 mm",
+          "10 mm",
+          "4 mm"
+        ],
+        "materials": [
+          "Brass C360"
+        ],
+        "tolerances": [
+          "+/-0.1 mm"
+        ]
+      }
+    },
+    {
+      "file": "cases/acrylic_panel_clear.pdf",
+      "part": "acrylic_panel",
+      "condition": "clear",
+      "expected": {
+        "dimensions": [
+          "200 mm",
+          "100 mm",
+          "3 mm"
+        ],
+        "materials": [
+          "Acrylic PMMA"
+        ],
+        "tolerances": [
+          "+/-0.5 mm"
+        ]
+      }
+    },
+    {
+      "file": "cases/acrylic_panel_dim.pdf",
+      "part": "acrylic_panel",
+      "condition": "dim",
+      "expected": {
+        "dimensions": [
+          "200 mm",
+          "100 mm",
+          "3 mm"
+        ],
+        "materials": [
+          "Acrylic PMMA"
+        ],
+        "tolerances": [
+          "+/-0.5 mm"
+        ]
+      }
+    },
+    {
+      "file": "cases/acrylic_panel_blurred.pdf",
+      "part": "acrylic_panel",
+      "condition": "blurred",
+      "expected": {
+        "dimensions": [
+          "200 mm",
+          "100 mm",
+          "3 mm"
+        ],
+        "materials": [
+          "Acrylic PMMA"
+        ],
+        "tolerances": [
+          "+/-0.5 mm"
+        ]
+      }
+    },
+    {
+      "file": "cases/acrylic_panel_rotated.pdf",
+      "part": "acrylic_panel",
+      "condition": "rotated",
+      "expected": {
+        "dimensions": [
+          "200 mm",
+          "100 mm",
+          "3 mm"
+        ],
+        "materials": [
+          "Acrylic PMMA"
+        ],
+        "tolerances": [
+          "+/-0.5 mm"
+        ]
+      }
+    },
+    {
+      "file": "cases/steel_bracket_clear.pdf",
+      "part": "steel_bracket",
+      "condition": "clear",
+      "expected": {
+        "dimensions": [
+          "60 mm",
+          "40 mm",
+          "10 mm"
+        ],
+        "materials": [
+          "Stainless Steel 304"
+        ],
+        "tolerances": [
+          "+/-0.2 mm"
+        ]
+      }
+    },
+    {
+      "file": "cases/steel_bracket_dim.pdf",
+      "part": "steel_bracket",
+      "condition": "dim",
+      "expected": {
+        "dimensions": [
+          "60 mm",
+          "40 mm",
+          "10 mm"
+        ],
+        "materials": [
+          "Stainless Steel 304"
+        ],
+        "tolerances": [
+          "+/-0.2 mm"
+        ]
+      }
+    },
+    {
+      "file": "cases/steel_bracket_blurred.pdf",
+      "part": "steel_bracket",
+      "condition": "blurred",
+      "expected": {
+        "dimensions": [
+          "60 mm",
+          "40 mm",
+          "10 mm"
+        ],
+        "materials": [
+          "Stainless Steel 304"
+        ],
+        "tolerances": [
+          "+/-0.2 mm"
+        ]
+      }
+    },
+    {
+      "file": "cases/steel_bracket_rotated.pdf",
+      "part": "steel_bracket",
+      "condition": "rotated",
+      "expected": {
+        "dimensions": [
+          "60 mm",
+          "40 mm",
+          "10 mm"
+        ],
+        "materials": [
+          "Stainless Steel 304"
+        ],
+        "tolerances": [
+          "+/-0.2 mm"
+        ]
+      }
+    }
+  ]
+}
