@@ -97,6 +97,8 @@ The [fixed rotation follow-up](research/DESKEW_REPORT.md) runs 0, -4, and +4 deg
 
 An [experimental automatic tilt detector](research/AUTO_DESKEW_REPORT.md) now chooses among -4, 0, and +4 degrees using pixel alignment before OCR. It improved exact matches from 17/20 to 19/20 on the same synthetic set, with no regressions there. Use `python -m inspector scan.pdf --ocr --auto-deskew` or `python -m inspector image.png --auto-deskew`; the selected rotation appears in `deskew_pages`. This is optional and unvalidated on held-out real scans. The normal inspector still uses zero rotation.
 
+A [separate synthetic holdout](research/HOLDOUT_REPORT.md) with 16 new image-only part sheets scored 8/16 exact at baseline and 12/16 with the unchanged detector. All four +6 degree sheets failed exact match; the detector only considers -4, 0, and +4. This is not evidence of accuracy on real scans or engineering drawing geometry.
+
 ## Test
 
 ```powershell

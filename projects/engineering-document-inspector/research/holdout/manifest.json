@@ -1,0 +1,356 @@
+{
+  "cases": [
+    {
+      "file": "vp-27_clear.pdf",
+      "part": "VP-27",
+      "condition": "clear",
+      "angle": 0,
+      "expected": {
+        "dimensions": [
+          "96 mm",
+          "58 mm",
+          "5 mm"
+        ],
+        "materials": [
+          "Bronze C932"
+        ],
+        "tolerances": [
+          "+/-0.3 mm"
+        ],
+        "model_numbers": [
+          "VP-27"
+        ]
+      }
+    },
+    {
+      "file": "vp-27_plus4.pdf",
+      "part": "VP-27",
+      "condition": "rotated",
+      "angle": 4,
+      "expected": {
+        "dimensions": [
+          "96 mm",
+          "58 mm",
+          "5 mm"
+        ],
+        "materials": [
+          "Bronze C932"
+        ],
+        "tolerances": [
+          "+/-0.3 mm"
+        ],
+        "model_numbers": [
+          "VP-27"
+        ]
+      }
+    },
+    {
+      "file": "vp-27_minus4.pdf",
+      "part": "VP-27",
+      "condition": "rotated",
+      "angle": -4,
+      "expected": {
+        "dimensions": [
+          "96 mm",
+          "58 mm",
+          "5 mm"
+        ],
+        "materials": [
+          "Bronze C932"
+        ],
+        "tolerances": [
+          "+/-0.3 mm"
+        ],
+        "model_numbers": [
+          "VP-27"
+        ]
+      }
+    },
+    {
+      "file": "vp-27_plus6.pdf",
+      "part": "VP-27",
+      "condition": "rotated",
+      "angle": 6,
+      "expected": {
+        "dimensions": [
+          "96 mm",
+          "58 mm",
+          "5 mm"
+        ],
+        "materials": [
+          "Bronze C932"
+        ],
+        "tolerances": [
+          "+/-0.3 mm"
+        ],
+        "model_numbers": [
+          "VP-27"
+        ]
+      }
+    },
+    {
+      "file": "mc-14_clear.pdf",
+      "part": "MC-14",
+      "condition": "clear",
+      "angle": 0,
+      "expected": {
+        "dimensions": [
+          "144 mm",
+          "92 mm",
+          "4 mm"
+        ],
+        "materials": [
+          "ABS polymer"
+        ],
+        "tolerances": [
+          "+/-0.4 mm"
+        ],
+        "model_numbers": [
+          "MC-14"
+        ]
+      }
+    },
+    {
+      "file": "mc-14_plus4.pdf",
+      "part": "MC-14",
+      "condition": "rotated",
+      "angle": 4,
+      "expected": {
+        "dimensions": [
+          "144 mm",
+          "92 mm",
+          "4 mm"
+        ],
+        "materials": [
+          "ABS polymer"
+        ],
+        "tolerances": [
+          "+/-0.4 mm"
+        ],
+        "model_numbers": [
+          "MC-14"
+        ]
+      }
+    },
+    {
+      "file": "mc-14_minus4.pdf",
+      "part": "MC-14",
+      "condition": "rotated",
+      "angle": -4,
+      "expected": {
+        "dimensions": [
+          "144 mm",
+          "92 mm",
+          "4 mm"
+        ],
+        "materials": [
+          "ABS polymer"
+        ],
+        "tolerances": [
+          "+/-0.4 mm"
+        ],
+        "model_numbers": [
+          "MC-14"
+        ]
+      }
+    },
+    {
+      "file": "mc-14_plus6.pdf",
+      "part": "MC-14",
+      "condition": "rotated",
+      "angle": 6,
+      "expected": {
+        "dimensions": [
+          "144 mm",
+          "92 mm",
+          "4 mm"
+        ],
+        "materials": [
+          "ABS polymer"
+        ],
+        "tolerances": [
+          "+/-0.4 mm"
+        ],
+        "model_numbers": [
+          "MC-14"
+        ]
+      }
+    },
+    {
+      "file": "pc-73_clear.pdf",
+      "part": "PC-73",
+      "condition": "clear",
+      "angle": 0,
+      "expected": {
+        "dimensions": [
+          "72 mm",
+          "36 mm",
+          "7 mm"
+        ],
+        "materials": [
+          "Steel 4140"
+        ],
+        "tolerances": [
+          "+/-0.2 mm"
+        ],
+        "model_numbers": [
+          "PC-73"
+        ]
+      }
+    },
+    {
+      "file": "pc-73_plus4.pdf",
+      "part": "PC-73",
+      "condition": "rotated",
+      "angle": 4,
+      "expected": {
+        "dimensions": [
+          "72 mm",
+          "36 mm",
+          "7 mm"
+        ],
+        "materials": [
+          "Steel 4140"
+        ],
+        "tolerances": [
+          "+/-0.2 mm"
+        ],
+        "model_numbers": [
+          "PC-73"
+        ]
+      }
+    },
+    {
+      "file": "pc-73_minus4.pdf",
+      "part": "PC-73",
+      "condition": "rotated",
+      "angle": -4,
+      "expected": {
+        "dimensions": [
+          "72 mm",
+          "36 mm",
+          "7 mm"
+        ],
+        "materials": [
+          "Steel 4140"
+        ],
+        "tolerances": [
+          "+/-0.2 mm"
+        ],
+        "model_numbers": [
+          "PC-73"
+        ]
+      }
+    },
+    {
+      "file": "pc-73_plus6.pdf",
+      "part": "PC-73",
+      "condition": "rotated",
+      "angle": 6,
+      "expected": {
+        "dimensions": [
+          "72 mm",
+          "36 mm",
+          "7 mm"
+        ],
+        "materials": [
+          "Steel 4140"
+        ],
+        "tolerances": [
+          "+/-0.2 mm"
+        ],
+        "model_numbers": [
+          "PC-73"
+        ]
+      }
+    },
+    {
+      "file": "te-52_clear.pdf",
+      "part": "TE-52",
+      "condition": "clear",
+      "angle": 0,
+      "expected": {
+        "dimensions": [
+          "186 mm",
+          "110 mm",
+          "3 mm"
+        ],
+        "materials": [
+          "Polycarbonate"
+        ],
+        "tolerances": [
+          "+/-0.5 mm"
+        ],
+        "model_numbers": [
+          "TE-52"
+        ]
+      }
+    },
+    {
+      "file": "te-52_plus4.pdf",
+      "part": "TE-52",
+      "condition": "rotated",
+      "angle": 4,
+      "expected": {
+        "dimensions": [
+          "186 mm",
+          "110 mm",
+          "3 mm"
+        ],
+        "materials": [
+          "Polycarbonate"
+        ],
+        "tolerances": [
+          "+/-0.5 mm"
+        ],
+        "model_numbers": [
+          "TE-52"
+        ]
+      }
+    },
+    {
+      "file": "te-52_minus4.pdf",
+      "part": "TE-52",
+      "condition": "rotated",
+      "angle": -4,
+      "expected": {
+        "dimensions": [
+          "186 mm",
+          "110 mm",
+          "3 mm"
+        ],
+        "materials": [
+          "Polycarbonate"
+        ],
+        "tolerances": [
+          "+/-0.5 mm"
+        ],
+        "model_numbers": [
+          "TE-52"
+        ]
+      }
+    },
+    {
+      "file": "te-52_plus6.pdf",
+      "part": "TE-52",
+      "condition": "rotated",
+      "angle": 6,
+      "expected": {
+        "dimensions": [
+          "186 mm",
+          "110 mm",
+          "3 mm"
+        ],
+        "materials": [
+          "Polycarbonate"
+        ],
+        "tolerances": [
+          "+/-0.5 mm"
+        ],
+        "model_numbers": [
+          "TE-52"
+        ]
+      }
+    }
+  ]
+}

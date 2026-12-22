@@ -11,9 +11,33 @@ from research.evaluate import compare, dataset_hash, markdown_report
 from research.deskew import compare_rotations, markdown_report as deskew_report
 from research.auto_deskew import compare_auto, markdown_report as auto_report
 from inspector.skew import estimate_render_rotation
+from research.holdout_generate import generate as generate_holdout
+from research.holdout_eval import report as holdout_report
 
 
 class ResearchTests(unittest.TestCase):
+    def test_holdout_generator_makes_image_only_cases_and_manifest(self):
+        import pymupdf
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest = generate_holdout(Path(tmp))
+            cases = json.loads(manifest.read_text(encoding="utf-8"))["cases"]
+            self.assertEqual(len(cases), 16)
+            self.assertEqual(sorted(set(c["angle"] for c in cases)), [-4, 0, 4, 6])
+            self.assertEqual(len(dataset_hash(manifest)), 64)
+            with pymupdf.open(Path(tmp) / cases[1]["file"]) as pdf:
+                self.assertEqual(pdf[0].get_text().strip(), "")
+            fake_result = {"baseline": {"case_count": 16, "exact_match_cases": 8,
+                                         "field_precision": .8, "field_recall": .8,
+                                         "average_elapsed_ms": 100},
+                           "automatic": {"case_count": 16, "exact_match_cases": 12,
+                                         "field_precision": .9, "field_recall": .9,
+                                         "average_elapsed_ms": 110,
+                                         "cases": [{"file": c["file"], "exact_match": True} for c in cases]},
+                           "dataset_sha256": dataset_hash(manifest),
+                           "decisions": [{"file": c["file"], "selected_rotation": 0} for c in cases],
+                           "paired_changes": {"gained": [], "regressed": []}}
+            self.assertIn("16 image-only PDFs", holdout_report(fake_result, manifest))
+
     def test_cli_auto_deskew_keeps_evidence_and_reports_selected_angle(self):
         if find_tesseract() is None:
             self.skipTest("Local Tesseract required")

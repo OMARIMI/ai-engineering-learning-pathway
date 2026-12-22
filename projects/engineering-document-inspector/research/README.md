@@ -38,4 +38,15 @@ The [pixel-only detector](AUTO_DESKEW_REPORT.md) scores row alignment at -4, 0, 
 
 The CLI reports the selected angle in `deskew_pages`. Synthetic candidates still require visual verification. For a PNG or JPEG, `--auto-deskew` works without the `--ocr` flag because image input uses local OCR automatically.
 
+## Separate synthetic holdout
+
+Generate [16 distinct test sheets](holdout_generate.py) with four new part layouts and 0, +4, -4, and +6 degree tilts. The unchanged detector was evaluated on them in the [holdout report](HOLDOUT_REPORT.md): baseline **8/16**, optional auto deskew **12/16** exact, no regressions. All four +6 degree pages remain unmatched. This is separate synthetic test data, **not a real-world validation**.
+
+```powershell
+.\.venv\Scripts\python.exe -m research.holdout_generate
+.\.venv\Scripts\python.exe -m research.holdout_eval
+```
+
+The generator uses only PyMuPDF, which is already a project dependency. `holdout/manifest.json` and every generated PDF are included so the report can be reproduced without downloading samples.
+
 AI assistance helped implement the experiment. The hypothesis, metrics, raw case-level results, and known limits are saved so the work can be checked and rerun.

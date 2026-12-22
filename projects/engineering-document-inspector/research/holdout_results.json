@@ -1,0 +1,1852 @@
+{
+  "question": "Can a pixel-only row alignment test select rotation before OCR without damaging clear scans?",
+  "hypothesis": "Conservatively rotate tilted pages and leave readable pages unchanged.",
+  "method": "At 72 DPI, score dark-pixel horizontal row alignment for -4, 0, +4 degrees; choose zero when the best rotated score is less than 8% better. Then OCR at 200 DPI / PSM 6. No expected values or scan-condition labels are used to choose a rotation.",
+  "dataset_sha256": "4aeb94f52a1b9774196b1b2f28f79506dbccb58ce0a1f1aa9bd55c4972fcb688",
+  "manifest": "manifest.json",
+  "baseline": {
+    "case_count": 16,
+    "exact_match_cases": 8,
+    "field_precision": 0.88,
+    "field_recall": 0.844,
+    "field_totals": {
+      "expected": 96,
+      "found": 92,
+      "correct": 81
+    },
+    "cases": [
+      {
+        "file": "vp-27_clear.pdf",
+        "part": "VP-27",
+        "condition": "clear",
+        "exact_match": true,
+        "categories": {
+          "dimensions": {
+            "correct": [
+              "5 mm",
+              "58 mm",
+              "96 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "materials": {
+            "correct": [
+              "Bronze C932"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "tolerances": {
+            "correct": [
+              "+/-0.3 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "model_numbers": {
+            "correct": [
+              "VP-27"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "ratings": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          },
+          "warning_labels": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          }
+        },
+        "warnings": [
+          "Page 1 used OCR; verify all values against the image."
+        ],
+        "elapsed_ms": 829.9
+      },
+      {
+        "file": "vp-27_plus4.pdf",
+        "part": "VP-27",
+        "condition": "rotated",
+        "exact_match": true,
+        "categories": {
+          "dimensions": {
+            "correct": [
+              "5 mm",
+              "58 mm",
+              "96 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "materials": {
+            "correct": [
+              "Bronze C932"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "tolerances": {
+            "correct": [
+              "+/-0.3 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "model_numbers": {
+            "correct": [
+              "VP-27"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "ratings": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          },
+          "warning_labels": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          }
+        },
+        "warnings": [
+          "Page 1 used OCR; verify all values against the image."
+        ],
+        "elapsed_ms": 733.5
+      },
+      {
+        "file": "vp-27_minus4.pdf",
+        "part": "VP-27",
+        "condition": "rotated",
+        "exact_match": false,
+        "categories": {
+          "dimensions": {
+            "correct": [
+              "58 mm",
+              "96 mm"
+            ],
+            "missed": [
+              "5 mm"
+            ],
+            "unexpected": [
+              "5mm"
+            ]
+          },
+          "materials": {
+            "correct": [
+              "Bronze C932"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "tolerances": {
+            "correct": [
+              "+/-0.3 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "model_numbers": {
+            "correct": [
+              "VP-27"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "ratings": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          },
+          "warning_labels": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          }
+        },
+        "warnings": [
+          "Page 1 used OCR; verify all values against the image."
+        ],
+        "elapsed_ms": 821.5
+      },
+      {
+        "file": "vp-27_plus6.pdf",
+        "part": "VP-27",
+        "condition": "rotated",
+        "exact_match": false,
+        "categories": {
+          "dimensions": {
+            "correct": [
+              "58 mm",
+              "96 mm"
+            ],
+            "missed": [
+              "5 mm"
+            ],
+            "unexpected": [
+              "5mm"
+            ]
+          },
+          "materials": {
+            "correct": [
+              "Bronze C932"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "tolerances": {
+            "correct": [
+              "+/-0.3 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "model_numbers": {
+            "correct": [],
+            "missed": [
+              "VP-27"
+            ],
+            "unexpected": []
+          },
+          "ratings": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          },
+          "warning_labels": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          }
+        },
+        "warnings": [
+          "Page 1 used OCR; verify all values against the image."
+        ],
+        "elapsed_ms": 818.7
+      },
+      {
+        "file": "mc-14_clear.pdf",
+        "part": "MC-14",
+        "condition": "clear",
+        "exact_match": true,
+        "categories": {
+          "dimensions": {
+            "correct": [
+              "144 mm",
+              "4 mm",
+              "92 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "materials": {
+            "correct": [
+              "ABS polymer"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "tolerances": {
+            "correct": [
+              "+/-0.4 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "model_numbers": {
+            "correct": [
+              "MC-14"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "ratings": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          },
+          "warning_labels": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          }
+        },
+        "warnings": [
+          "Page 1 used OCR; verify all values against the image."
+        ],
+        "elapsed_ms": 781.9
+      },
+      {
+        "file": "mc-14_plus4.pdf",
+        "part": "MC-14",
+        "condition": "rotated",
+        "exact_match": true,
+        "categories": {
+          "dimensions": {
+            "correct": [
+              "144 mm",
+              "4 mm",
+              "92 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "materials": {
+            "correct": [
+              "ABS polymer"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "tolerances": {
+            "correct": [
+              "+/-0.4 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "model_numbers": {
+            "correct": [
+              "MC-14"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "ratings": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          },
+          "warning_labels": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          }
+        },
+        "warnings": [
+          "Page 1 used OCR; verify all values against the image."
+        ],
+        "elapsed_ms": 773.0
+      },
+      {
+        "file": "mc-14_minus4.pdf",
+        "part": "MC-14",
+        "condition": "rotated",
+        "exact_match": false,
+        "categories": {
+          "dimensions": {
+            "correct": [
+              "144 mm",
+              "92 mm"
+            ],
+            "missed": [
+              "4 mm"
+            ],
+            "unexpected": [
+              "4mm"
+            ]
+          },
+          "materials": {
+            "correct": [
+              "ABS polymer"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "tolerances": {
+            "correct": [
+              "+/-0.4 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "model_numbers": {
+            "correct": [
+              "MC-14"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "ratings": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          },
+          "warning_labels": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          }
+        },
+        "warnings": [
+          "Page 1 used OCR; verify all values against the image."
+        ],
+        "elapsed_ms": 821.8
+      },
+      {
+        "file": "mc-14_plus6.pdf",
+        "part": "MC-14",
+        "condition": "rotated",
+        "exact_match": false,
+        "categories": {
+          "dimensions": {
+            "correct": [
+              "144 mm",
+              "92 mm"
+            ],
+            "missed": [
+              "4 mm"
+            ],
+            "unexpected": [
+              "4mm"
+            ]
+          },
+          "materials": {
+            "correct": [],
+            "missed": [
+              "ABS polymer"
+            ],
+            "unexpected": [
+              "ABS Polymer"
+            ]
+          },
+          "tolerances": {
+            "correct": [
+              "+/-0.4 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "model_numbers": {
+            "correct": [],
+            "missed": [
+              "MC-14"
+            ],
+            "unexpected": []
+          },
+          "ratings": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          },
+          "warning_labels": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          }
+        },
+        "warnings": [
+          "Page 1 used OCR; verify all values against the image."
+        ],
+        "elapsed_ms": 834.7
+      },
+      {
+        "file": "pc-73_clear.pdf",
+        "part": "PC-73",
+        "condition": "clear",
+        "exact_match": true,
+        "categories": {
+          "dimensions": {
+            "correct": [
+              "36 mm",
+              "7 mm",
+              "72 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "materials": {
+            "correct": [
+              "Steel 4140"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "tolerances": {
+            "correct": [
+              "+/-0.2 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "model_numbers": {
+            "correct": [
+              "PC-73"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "ratings": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          },
+          "warning_labels": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          }
+        },
+        "warnings": [
+          "Page 1 used OCR; verify all values against the image."
+        ],
+        "elapsed_ms": 814.5
+      },
+      {
+        "file": "pc-73_plus4.pdf",
+        "part": "PC-73",
+        "condition": "rotated",
+        "exact_match": false,
+        "categories": {
+          "dimensions": {
+            "correct": [
+              "36 mm",
+              "7 mm",
+              "72 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "materials": {
+            "correct": [],
+            "missed": [
+              "Steel 4140"
+            ],
+            "unexpected": [
+              "Stee! 4140"
+            ]
+          },
+          "tolerances": {
+            "correct": [
+              "+/-0.2 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "model_numbers": {
+            "correct": [
+              "PC-73"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "ratings": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          },
+          "warning_labels": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          }
+        },
+        "warnings": [
+          "Page 1 used OCR; verify all values against the image."
+        ],
+        "elapsed_ms": 789.0
+      },
+      {
+        "file": "pc-73_minus4.pdf",
+        "part": "PC-73",
+        "condition": "rotated",
+        "exact_match": false,
+        "categories": {
+          "dimensions": {
+            "correct": [
+              "36 mm"
+            ],
+            "missed": [
+              "7 mm",
+              "72 mm"
+            ],
+            "unexpected": [
+              "72mm",
+              "7mm"
+            ]
+          },
+          "materials": {
+            "correct": [
+              "Steel 4140"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "tolerances": {
+            "correct": [
+              "+/-0.2 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "model_numbers": {
+            "correct": [
+              "PC-73"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "ratings": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          },
+          "warning_labels": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          }
+        },
+        "warnings": [
+          "Page 1 used OCR; verify all values against the image."
+        ],
+        "elapsed_ms": 788.5
+      },
+      {
+        "file": "pc-73_plus6.pdf",
+        "part": "PC-73",
+        "condition": "rotated",
+        "exact_match": false,
+        "categories": {
+          "dimensions": {
+            "correct": [
+              "36 mm",
+              "72 mm"
+            ],
+            "missed": [
+              "7 mm"
+            ],
+            "unexpected": [
+              "7mm"
+            ]
+          },
+          "materials": {
+            "correct": [],
+            "missed": [
+              "Steel 4140"
+            ],
+            "unexpected": [
+              "Steel 4149"
+            ]
+          },
+          "tolerances": {
+            "correct": [
+              "+/-0.2 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "model_numbers": {
+            "correct": [],
+            "missed": [
+              "PC-73"
+            ],
+            "unexpected": []
+          },
+          "ratings": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          },
+          "warning_labels": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          }
+        },
+        "warnings": [
+          "Page 1 used OCR; verify all values against the image."
+        ],
+        "elapsed_ms": 801.4
+      },
+      {
+        "file": "te-52_clear.pdf",
+        "part": "TE-52",
+        "condition": "clear",
+        "exact_match": true,
+        "categories": {
+          "dimensions": {
+            "correct": [
+              "110 mm",
+              "186 mm",
+              "3 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "materials": {
+            "correct": [
+              "Polycarbonate"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "tolerances": {
+            "correct": [
+              "+/-0.5 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "model_numbers": {
+            "correct": [
+              "TE-52"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "ratings": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          },
+          "warning_labels": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          }
+        },
+        "warnings": [
+          "Page 1 used OCR; verify all values against the image."
+        ],
+        "elapsed_ms": 787.0
+      },
+      {
+        "file": "te-52_plus4.pdf",
+        "part": "TE-52",
+        "condition": "rotated",
+        "exact_match": true,
+        "categories": {
+          "dimensions": {
+            "correct": [
+              "110 mm",
+              "186 mm",
+              "3 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "materials": {
+            "correct": [
+              "Polycarbonate"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "tolerances": {
+            "correct": [
+              "+/-0.5 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "model_numbers": {
+            "correct": [
+              "TE-52"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "ratings": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          },
+          "warning_labels": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          }
+        },
+        "warnings": [
+          "Page 1 used OCR; verify all values against the image."
+        ],
+        "elapsed_ms": 804.0
+      },
+      {
+        "file": "te-52_minus4.pdf",
+        "part": "TE-52",
+        "condition": "rotated",
+        "exact_match": true,
+        "categories": {
+          "dimensions": {
+            "correct": [
+              "110 mm",
+              "186 mm",
+              "3 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "materials": {
+            "correct": [
+              "Polycarbonate"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "tolerances": {
+            "correct": [
+              "+/-0.5 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "model_numbers": {
+            "correct": [
+              "TE-52"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "ratings": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          },
+          "warning_labels": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          }
+        },
+        "warnings": [
+          "Page 1 used OCR; verify all values against the image."
+        ],
+        "elapsed_ms": 801.9
+      },
+      {
+        "file": "te-52_plus6.pdf",
+        "part": "TE-52",
+        "condition": "rotated",
+        "exact_match": false,
+        "categories": {
+          "dimensions": {
+            "correct": [
+              "110 mm",
+              "186 mm"
+            ],
+            "missed": [
+              "3 mm"
+            ],
+            "unexpected": [
+              "3mm"
+            ]
+          },
+          "materials": {
+            "correct": [
+              "Polycarbonate"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "tolerances": {
+            "correct": [
+              "+/-0.5 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "model_numbers": {
+            "correct": [],
+            "missed": [
+              "TE-52"
+            ],
+            "unexpected": []
+          },
+          "ratings": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          },
+          "warning_labels": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          }
+        },
+        "warnings": [
+          "Page 1 used OCR; verify all values against the image."
+        ],
+        "elapsed_ms": 800.8
+      }
+    ],
+    "average_elapsed_ms": 800.1,
+    "p95_elapsed_ms": 834.7,
+    "scope": "Synthetic printed scans only; does not establish handwriting or drawing-reading accuracy."
+  },
+  "automatic": {
+    "case_count": 16,
+    "exact_match_cases": 12,
+    "field_precision": 0.935,
+    "field_recall": 0.896,
+    "field_totals": {
+      "expected": 96,
+      "found": 92,
+      "correct": 86
+    },
+    "cases": [
+      {
+        "file": "vp-27_clear.pdf",
+        "part": "VP-27",
+        "condition": "clear",
+        "exact_match": true,
+        "categories": {
+          "dimensions": {
+            "correct": [
+              "5 mm",
+              "58 mm",
+              "96 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "materials": {
+            "correct": [
+              "Bronze C932"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "tolerances": {
+            "correct": [
+              "+/-0.3 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "model_numbers": {
+            "correct": [
+              "VP-27"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "ratings": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          },
+          "warning_labels": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          }
+        },
+        "warnings": [
+          "Page 1 used OCR; verify all values against the image."
+        ],
+        "elapsed_ms": 778.7
+      },
+      {
+        "file": "vp-27_plus4.pdf",
+        "part": "VP-27",
+        "condition": "rotated",
+        "exact_match": true,
+        "categories": {
+          "dimensions": {
+            "correct": [
+              "5 mm",
+              "58 mm",
+              "96 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "materials": {
+            "correct": [
+              "Bronze C932"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "tolerances": {
+            "correct": [
+              "+/-0.3 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "model_numbers": {
+            "correct": [
+              "VP-27"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "ratings": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          },
+          "warning_labels": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          }
+        },
+        "warnings": [
+          "Page 1 used experimental -4-degree deskew; verify against the image.",
+          "Page 1 used OCR; verify all values against the image."
+        ],
+        "elapsed_ms": 894.3
+      },
+      {
+        "file": "vp-27_minus4.pdf",
+        "part": "VP-27",
+        "condition": "rotated",
+        "exact_match": true,
+        "categories": {
+          "dimensions": {
+            "correct": [
+              "5 mm",
+              "58 mm",
+              "96 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "materials": {
+            "correct": [
+              "Bronze C932"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "tolerances": {
+            "correct": [
+              "+/-0.3 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "model_numbers": {
+            "correct": [
+              "VP-27"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "ratings": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          },
+          "warning_labels": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          }
+        },
+        "warnings": [
+          "Page 1 used experimental +4-degree deskew; verify against the image.",
+          "Page 1 used OCR; verify all values against the image."
+        ],
+        "elapsed_ms": 892.9
+      },
+      {
+        "file": "vp-27_plus6.pdf",
+        "part": "VP-27",
+        "condition": "rotated",
+        "exact_match": false,
+        "categories": {
+          "dimensions": {
+            "correct": [
+              "58 mm",
+              "96 mm"
+            ],
+            "missed": [
+              "5 mm"
+            ],
+            "unexpected": [
+              "5mm"
+            ]
+          },
+          "materials": {
+            "correct": [
+              "Bronze C932"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "tolerances": {
+            "correct": [
+              "+/-0.3 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "model_numbers": {
+            "correct": [],
+            "missed": [
+              "VP-27"
+            ],
+            "unexpected": []
+          },
+          "ratings": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          },
+          "warning_labels": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          }
+        },
+        "warnings": [
+          "Page 1 used OCR; verify all values against the image."
+        ],
+        "elapsed_ms": 798.8
+      },
+      {
+        "file": "mc-14_clear.pdf",
+        "part": "MC-14",
+        "condition": "clear",
+        "exact_match": true,
+        "categories": {
+          "dimensions": {
+            "correct": [
+              "144 mm",
+              "4 mm",
+              "92 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "materials": {
+            "correct": [
+              "ABS polymer"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "tolerances": {
+            "correct": [
+              "+/-0.4 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "model_numbers": {
+            "correct": [
+              "MC-14"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "ratings": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          },
+          "warning_labels": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          }
+        },
+        "warnings": [
+          "Page 1 used OCR; verify all values against the image."
+        ],
+        "elapsed_ms": 795.4
+      },
+      {
+        "file": "mc-14_plus4.pdf",
+        "part": "MC-14",
+        "condition": "rotated",
+        "exact_match": true,
+        "categories": {
+          "dimensions": {
+            "correct": [
+              "144 mm",
+              "4 mm",
+              "92 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "materials": {
+            "correct": [
+              "ABS polymer"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "tolerances": {
+            "correct": [
+              "+/-0.4 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "model_numbers": {
+            "correct": [
+              "MC-14"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "ratings": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          },
+          "warning_labels": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          }
+        },
+        "warnings": [
+          "Page 1 used experimental -4-degree deskew; verify against the image.",
+          "Page 1 used OCR; verify all values against the image."
+        ],
+        "elapsed_ms": 874.1
+      },
+      {
+        "file": "mc-14_minus4.pdf",
+        "part": "MC-14",
+        "condition": "rotated",
+        "exact_match": true,
+        "categories": {
+          "dimensions": {
+            "correct": [
+              "144 mm",
+              "4 mm",
+              "92 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "materials": {
+            "correct": [
+              "ABS polymer"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "tolerances": {
+            "correct": [
+              "+/-0.4 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "model_numbers": {
+            "correct": [
+              "MC-14"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "ratings": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          },
+          "warning_labels": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          }
+        },
+        "warnings": [
+          "Page 1 used experimental +4-degree deskew; verify against the image.",
+          "Page 1 used OCR; verify all values against the image."
+        ],
+        "elapsed_ms": 883.2
+      },
+      {
+        "file": "mc-14_plus6.pdf",
+        "part": "MC-14",
+        "condition": "rotated",
+        "exact_match": false,
+        "categories": {
+          "dimensions": {
+            "correct": [
+              "144 mm",
+              "92 mm"
+            ],
+            "missed": [
+              "4 mm"
+            ],
+            "unexpected": [
+              "4mm"
+            ]
+          },
+          "materials": {
+            "correct": [],
+            "missed": [
+              "ABS polymer"
+            ],
+            "unexpected": [
+              "ABS Polymer"
+            ]
+          },
+          "tolerances": {
+            "correct": [
+              "+/-0.4 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "model_numbers": {
+            "correct": [],
+            "missed": [
+              "MC-14"
+            ],
+            "unexpected": []
+          },
+          "ratings": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          },
+          "warning_labels": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          }
+        },
+        "warnings": [
+          "Page 1 used OCR; verify all values against the image."
+        ],
+        "elapsed_ms": 785.2
+      },
+      {
+        "file": "pc-73_clear.pdf",
+        "part": "PC-73",
+        "condition": "clear",
+        "exact_match": true,
+        "categories": {
+          "dimensions": {
+            "correct": [
+              "36 mm",
+              "7 mm",
+              "72 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "materials": {
+            "correct": [
+              "Steel 4140"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "tolerances": {
+            "correct": [
+              "+/-0.2 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "model_numbers": {
+            "correct": [
+              "PC-73"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "ratings": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          },
+          "warning_labels": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          }
+        },
+        "warnings": [
+          "Page 1 used OCR; verify all values against the image."
+        ],
+        "elapsed_ms": 855.8
+      },
+      {
+        "file": "pc-73_plus4.pdf",
+        "part": "PC-73",
+        "condition": "rotated",
+        "exact_match": true,
+        "categories": {
+          "dimensions": {
+            "correct": [
+              "36 mm",
+              "7 mm",
+              "72 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "materials": {
+            "correct": [
+              "Steel 4140"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "tolerances": {
+            "correct": [
+              "+/-0.2 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "model_numbers": {
+            "correct": [
+              "PC-73"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "ratings": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          },
+          "warning_labels": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          }
+        },
+        "warnings": [
+          "Page 1 used experimental -4-degree deskew; verify against the image.",
+          "Page 1 used OCR; verify all values against the image."
+        ],
+        "elapsed_ms": 867.6
+      },
+      {
+        "file": "pc-73_minus4.pdf",
+        "part": "PC-73",
+        "condition": "rotated",
+        "exact_match": true,
+        "categories": {
+          "dimensions": {
+            "correct": [
+              "36 mm",
+              "7 mm",
+              "72 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "materials": {
+            "correct": [
+              "Steel 4140"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "tolerances": {
+            "correct": [
+              "+/-0.2 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "model_numbers": {
+            "correct": [
+              "PC-73"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "ratings": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          },
+          "warning_labels": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          }
+        },
+        "warnings": [
+          "Page 1 used experimental +4-degree deskew; verify against the image.",
+          "Page 1 used OCR; verify all values against the image."
+        ],
+        "elapsed_ms": 869.4
+      },
+      {
+        "file": "pc-73_plus6.pdf",
+        "part": "PC-73",
+        "condition": "rotated",
+        "exact_match": false,
+        "categories": {
+          "dimensions": {
+            "correct": [
+              "36 mm",
+              "72 mm"
+            ],
+            "missed": [
+              "7 mm"
+            ],
+            "unexpected": [
+              "7mm"
+            ]
+          },
+          "materials": {
+            "correct": [],
+            "missed": [
+              "Steel 4140"
+            ],
+            "unexpected": [
+              "Steel 4149"
+            ]
+          },
+          "tolerances": {
+            "correct": [
+              "+/-0.2 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "model_numbers": {
+            "correct": [],
+            "missed": [
+              "PC-73"
+            ],
+            "unexpected": []
+          },
+          "ratings": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          },
+          "warning_labels": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          }
+        },
+        "warnings": [
+          "Page 1 used OCR; verify all values against the image."
+        ],
+        "elapsed_ms": 783.9
+      },
+      {
+        "file": "te-52_clear.pdf",
+        "part": "TE-52",
+        "condition": "clear",
+        "exact_match": true,
+        "categories": {
+          "dimensions": {
+            "correct": [
+              "110 mm",
+              "186 mm",
+              "3 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "materials": {
+            "correct": [
+              "Polycarbonate"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "tolerances": {
+            "correct": [
+              "+/-0.5 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "model_numbers": {
+            "correct": [
+              "TE-52"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "ratings": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          },
+          "warning_labels": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          }
+        },
+        "warnings": [
+          "Page 1 used OCR; verify all values against the image."
+        ],
+        "elapsed_ms": 820.7
+      },
+      {
+        "file": "te-52_plus4.pdf",
+        "part": "TE-52",
+        "condition": "rotated",
+        "exact_match": true,
+        "categories": {
+          "dimensions": {
+            "correct": [
+              "110 mm",
+              "186 mm",
+              "3 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "materials": {
+            "correct": [
+              "Polycarbonate"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "tolerances": {
+            "correct": [
+              "+/-0.5 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "model_numbers": {
+            "correct": [
+              "TE-52"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "ratings": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          },
+          "warning_labels": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          }
+        },
+        "warnings": [
+          "Page 1 used experimental -4-degree deskew; verify against the image.",
+          "Page 1 used OCR; verify all values against the image."
+        ],
+        "elapsed_ms": 891.5
+      },
+      {
+        "file": "te-52_minus4.pdf",
+        "part": "TE-52",
+        "condition": "rotated",
+        "exact_match": true,
+        "categories": {
+          "dimensions": {
+            "correct": [
+              "110 mm",
+              "186 mm",
+              "3 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "materials": {
+            "correct": [
+              "Polycarbonate"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "tolerances": {
+            "correct": [
+              "+/-0.5 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "model_numbers": {
+            "correct": [
+              "TE-52"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "ratings": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          },
+          "warning_labels": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          }
+        },
+        "warnings": [
+          "Page 1 used experimental +4-degree deskew; verify against the image.",
+          "Page 1 used OCR; verify all values against the image."
+        ],
+        "elapsed_ms": 898.5
+      },
+      {
+        "file": "te-52_plus6.pdf",
+        "part": "TE-52",
+        "condition": "rotated",
+        "exact_match": false,
+        "categories": {
+          "dimensions": {
+            "correct": [
+              "110 mm",
+              "186 mm"
+            ],
+            "missed": [
+              "3 mm"
+            ],
+            "unexpected": [
+              "3mm"
+            ]
+          },
+          "materials": {
+            "correct": [
+              "Polycarbonate"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "tolerances": {
+            "correct": [
+              "+/-0.5 mm"
+            ],
+            "missed": [],
+            "unexpected": []
+          },
+          "model_numbers": {
+            "correct": [],
+            "missed": [
+              "TE-52"
+            ],
+            "unexpected": []
+          },
+          "ratings": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          },
+          "warning_labels": {
+            "correct": [],
+            "missed": [],
+            "unexpected": []
+          }
+        },
+        "warnings": [
+          "Page 1 used OCR; verify all values against the image."
+        ],
+        "elapsed_ms": 832.4
+      }
+    ],
+    "average_elapsed_ms": 845.1,
+    "p95_elapsed_ms": 898.5,
+    "scope": "Synthetic printed scans only; does not establish handwriting or drawing-reading accuracy."
+  },
+  "decisions": [
+    {
+      "file": "vp-27_clear.pdf",
+      "condition": "clear",
+      "selected_rotation": 0
+    },
+    {
+      "file": "vp-27_plus4.pdf",
+      "condition": "rotated",
+      "selected_rotation": -4
+    },
+    {
+      "file": "vp-27_minus4.pdf",
+      "condition": "rotated",
+      "selected_rotation": 4
+    },
+    {
+      "file": "vp-27_plus6.pdf",
+      "condition": "rotated",
+      "selected_rotation": 0
+    },
+    {
+      "file": "mc-14_clear.pdf",
+      "condition": "clear",
+      "selected_rotation": 0
+    },
+    {
+      "file": "mc-14_plus4.pdf",
+      "condition": "rotated",
+      "selected_rotation": -4
+    },
+    {
+      "file": "mc-14_minus4.pdf",
+      "condition": "rotated",
+      "selected_rotation": 4
+    },
+    {
+      "file": "mc-14_plus6.pdf",
+      "condition": "rotated",
+      "selected_rotation": 0
+    },
+    {
+      "file": "pc-73_clear.pdf",
+      "condition": "clear",
+      "selected_rotation": 0
+    },
+    {
+      "file": "pc-73_plus4.pdf",
+      "condition": "rotated",
+      "selected_rotation": -4
+    },
+    {
+      "file": "pc-73_minus4.pdf",
+      "condition": "rotated",
+      "selected_rotation": 4
+    },
+    {
+      "file": "pc-73_plus6.pdf",
+      "condition": "rotated",
+      "selected_rotation": 0
+    },
+    {
+      "file": "te-52_clear.pdf",
+      "condition": "clear",
+      "selected_rotation": 0
+    },
+    {
+      "file": "te-52_plus4.pdf",
+      "condition": "rotated",
+      "selected_rotation": -4
+    },
+    {
+      "file": "te-52_minus4.pdf",
+      "condition": "rotated",
+      "selected_rotation": 4
+    },
+    {
+      "file": "te-52_plus6.pdf",
+      "condition": "rotated",
+      "selected_rotation": 0
+    }
+  ],
+  "paired_changes": {
+    "gained": [
+      "vp-27_minus4.pdf",
+      "mc-14_minus4.pdf",
+      "pc-73_plus4.pdf",
+      "pc-73_minus4.pdf"
+    ],
+    "regressed": []
+  },
+  "limitations": [
+    "The fixed angle candidates and threshold were explored using this same synthetic dataset: this is not held-out validation.",
+    "Only five synthetic designs and a single 4-degree tilt magnitude were tested.",
+    "Line-heavy real drawings, faint scans and different rotations may fool the alignment score.",
+    "OCR candidates remain unverified; review every measurement against its source image."
+  ]
+}
