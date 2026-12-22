@@ -22,11 +22,12 @@ def find_tesseract() -> str | None:
 
 
 def ocr_page(pdf_path: Path, zero_based_page: int, executable: str,
-             dpi: int = 200, psm: int = 6) -> str:
-    if not 100 <= dpi <= 600 or psm not in (6, 11):
-        raise ValueError("OCR settings require DPI 100-600 and PSM 6 or 11")
+             dpi: int = 200, psm: int = 6, rotation: float = 0) -> str:
+    if not 100 <= dpi <= 600 or psm not in (6, 11) or not -10 <= rotation <= 10:
+        raise ValueError("OCR settings require DPI 100-600, PSM 6 or 11, and rotation -10 to 10")
     with pymupdf.open(str(pdf_path)) as document:
-        png = document[zero_based_page].get_pixmap(dpi=dpi, alpha=False).tobytes("png")
+        matrix = pymupdf.Matrix(dpi / 72, dpi / 72).prerotate(rotation)
+        png = document[zero_based_page].get_pixmap(matrix=matrix, alpha=False).tobytes("png")
     completed = subprocess.run(
         [executable, "stdin", "stdout", "-l", "eng", "--psm", str(psm)],
         input=png,

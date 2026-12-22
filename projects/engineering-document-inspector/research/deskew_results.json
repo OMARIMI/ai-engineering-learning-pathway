@@ -1,0 +1,3241 @@
+{
+  "question": "Does a fixed image rotation improve exact OCR extraction on the same 20 scans?",
+  "hypothesis": "Reversing the 4-degree tilt may recover rotated sheets, but a fixed correction may damage unrotated sheets.",
+  "method": "Render each PDF page at 200 DPI with PyMuPDF matrix rotation, then use unchanged Tesseract PSM 6 and extraction rules. Apply each angle to every case. Ground truth is used only for scoring.",
+  "dataset_sha256": "cd65319fe4c89f101ab380d66045876239822fa13f40e89c9ab13f80c09e56bd",
+  "manifest": "manifest.json",
+  "runs": {
+    "0": {
+      "angle_degrees": 0,
+      "evaluation": {
+        "case_count": 20,
+        "exact_match_cases": 17,
+        "field_precision": 0.958,
+        "field_recall": 0.958,
+        "field_totals": {
+          "expected": 96,
+          "found": 96,
+          "correct": 92
+        },
+        "cases": [
+          {
+            "file": "cases/mounting_plate_clear.pdf",
+            "part": "mounting_plate",
+            "condition": "clear",
+            "exact_match": true,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "120 mm",
+                  "8 mm",
+                  "80 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [
+                  "Aluminum 6061-T6"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.2 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 877.0
+          },
+          {
+            "file": "cases/mounting_plate_dim.pdf",
+            "part": "mounting_plate",
+            "condition": "dim",
+            "exact_match": true,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "120 mm",
+                  "8 mm",
+                  "80 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [
+                  "Aluminum 6061-T6"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.2 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 774.8
+          },
+          {
+            "file": "cases/mounting_plate_blurred.pdf",
+            "part": "mounting_plate",
+            "condition": "blurred",
+            "exact_match": true,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "120 mm",
+                  "8 mm",
+                  "80 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [
+                  "Aluminum 6061-T6"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.2 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 873.4
+          },
+          {
+            "file": "cases/mounting_plate_rotated.pdf",
+            "part": "mounting_plate",
+            "condition": "rotated",
+            "exact_match": false,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "8 mm",
+                  "80 mm"
+                ],
+                "missed": [
+                  "120 mm"
+                ],
+                "unexpected": [
+                  "420 mm"
+                ]
+              },
+              "materials": {
+                "correct": [
+                  "Aluminum 6061-T6"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.2 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 837.6
+          },
+          {
+            "file": "cases/steel_shaft_clear.pdf",
+            "part": "steel_shaft",
+            "condition": "clear",
+            "exact_match": true,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "12 mm",
+                  "75 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [
+                  "Steel 1018"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.1 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 817.8
+          },
+          {
+            "file": "cases/steel_shaft_dim.pdf",
+            "part": "steel_shaft",
+            "condition": "dim",
+            "exact_match": true,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "12 mm",
+                  "75 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [
+                  "Steel 1018"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.1 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 838.3
+          },
+          {
+            "file": "cases/steel_shaft_blurred.pdf",
+            "part": "steel_shaft",
+            "condition": "blurred",
+            "exact_match": true,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "12 mm",
+                  "75 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [
+                  "Steel 1018"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.1 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 885.8
+          },
+          {
+            "file": "cases/steel_shaft_rotated.pdf",
+            "part": "steel_shaft",
+            "condition": "rotated",
+            "exact_match": false,
+            "categories": {
+              "dimensions": {
+                "correct": [],
+                "missed": [
+                  "12 mm",
+                  "75 mm"
+                ],
+                "unexpected": [
+                  "42mm",
+                  "75mm"
+                ]
+              },
+              "materials": {
+                "correct": [
+                  "Steel 1018"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.1 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 887.7
+          },
+          {
+            "file": "cases/brass_spacer_clear.pdf",
+            "part": "brass_spacer",
+            "condition": "clear",
+            "exact_match": true,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "10 mm",
+                  "24 mm",
+                  "4 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [
+                  "Brass C360"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.1 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 808.1
+          },
+          {
+            "file": "cases/brass_spacer_dim.pdf",
+            "part": "brass_spacer",
+            "condition": "dim",
+            "exact_match": true,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "10 mm",
+                  "24 mm",
+                  "4 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [
+                  "Brass C360"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.1 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 839.5
+          },
+          {
+            "file": "cases/brass_spacer_blurred.pdf",
+            "part": "brass_spacer",
+            "condition": "blurred",
+            "exact_match": true,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "10 mm",
+                  "24 mm",
+                  "4 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [
+                  "Brass C360"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.1 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 964.1
+          },
+          {
+            "file": "cases/brass_spacer_rotated.pdf",
+            "part": "brass_spacer",
+            "condition": "rotated",
+            "exact_match": false,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "10 mm",
+                  "24 mm"
+                ],
+                "missed": [
+                  "4 mm"
+                ],
+                "unexpected": [
+                  "4mm"
+                ]
+              },
+              "materials": {
+                "correct": [
+                  "Brass C360"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.1 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 869.4
+          },
+          {
+            "file": "cases/acrylic_panel_clear.pdf",
+            "part": "acrylic_panel",
+            "condition": "clear",
+            "exact_match": true,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "100 mm",
+                  "200 mm",
+                  "3 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [
+                  "Acrylic PMMA"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.5 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 833.5
+          },
+          {
+            "file": "cases/acrylic_panel_dim.pdf",
+            "part": "acrylic_panel",
+            "condition": "dim",
+            "exact_match": true,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "100 mm",
+                  "200 mm",
+                  "3 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [
+                  "Acrylic PMMA"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.5 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 833.7
+          },
+          {
+            "file": "cases/acrylic_panel_blurred.pdf",
+            "part": "acrylic_panel",
+            "condition": "blurred",
+            "exact_match": true,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "100 mm",
+                  "200 mm",
+                  "3 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [
+                  "Acrylic PMMA"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.5 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 889.1
+          },
+          {
+            "file": "cases/acrylic_panel_rotated.pdf",
+            "part": "acrylic_panel",
+            "condition": "rotated",
+            "exact_match": true,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "100 mm",
+                  "200 mm",
+                  "3 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [
+                  "Acrylic PMMA"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.5 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 916.7
+          },
+          {
+            "file": "cases/steel_bracket_clear.pdf",
+            "part": "steel_bracket",
+            "condition": "clear",
+            "exact_match": true,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "10 mm",
+                  "40 mm",
+                  "60 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [
+                  "Stainless Steel 304"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.2 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 830.9
+          },
+          {
+            "file": "cases/steel_bracket_dim.pdf",
+            "part": "steel_bracket",
+            "condition": "dim",
+            "exact_match": true,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "10 mm",
+                  "40 mm",
+                  "60 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [
+                  "Stainless Steel 304"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.2 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 829.0
+          },
+          {
+            "file": "cases/steel_bracket_blurred.pdf",
+            "part": "steel_bracket",
+            "condition": "blurred",
+            "exact_match": true,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "10 mm",
+                  "40 mm",
+                  "60 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [
+                  "Stainless Steel 304"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.2 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 834.7
+          },
+          {
+            "file": "cases/steel_bracket_rotated.pdf",
+            "part": "steel_bracket",
+            "condition": "rotated",
+            "exact_match": true,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "10 mm",
+                  "40 mm",
+                  "60 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [
+                  "Stainless Steel 304"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.2 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 843.3
+          }
+        ],
+        "average_elapsed_ms": 854.2,
+        "p95_elapsed_ms": 916.7,
+        "scope": "Synthetic printed scans only; does not establish handwriting or drawing-reading accuracy."
+      },
+      "by_condition": {
+        "blurred": {
+          "exact": 5,
+          "total": 5
+        },
+        "clear": {
+          "exact": 5,
+          "total": 5
+        },
+        "dim": {
+          "exact": 5,
+          "total": 5
+        },
+        "rotated": {
+          "exact": 2,
+          "total": 5
+        }
+      },
+      "paired_changes": {
+        "gained": [],
+        "regressed": []
+      }
+    },
+    "-4": {
+      "angle_degrees": -4,
+      "evaluation": {
+        "case_count": 20,
+        "exact_match_cases": 4,
+        "field_precision": 0.643,
+        "field_recall": 0.469,
+        "field_totals": {
+          "expected": 96,
+          "found": 70,
+          "correct": 45
+        },
+        "cases": [
+          {
+            "file": "cases/mounting_plate_clear.pdf",
+            "part": "mounting_plate",
+            "condition": "clear",
+            "exact_match": false,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "8 mm",
+                  "80 mm"
+                ],
+                "missed": [
+                  "120 mm"
+                ],
+                "unexpected": [
+                  "420 mm"
+                ]
+              },
+              "materials": {
+                "correct": [
+                  "Aluminum 6061-T6"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.2 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 879.1
+          },
+          {
+            "file": "cases/mounting_plate_dim.pdf",
+            "part": "mounting_plate",
+            "condition": "dim",
+            "exact_match": false,
+            "categories": {
+              "dimensions": {
+                "correct": [],
+                "missed": [
+                  "120 mm",
+                  "8 mm",
+                  "80 mm"
+                ],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [],
+                "missed": [
+                  "Aluminum 6061-T6"
+                ],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [],
+                "missed": [
+                  "+/-0.2 mm"
+                ],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 has no readable text after OCR."
+            ],
+            "elapsed_ms": 743.0
+          },
+          {
+            "file": "cases/mounting_plate_blurred.pdf",
+            "part": "mounting_plate",
+            "condition": "blurred",
+            "exact_match": false,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "120 mm",
+                  "80 mm"
+                ],
+                "missed": [
+                  "8 mm"
+                ],
+                "unexpected": [
+                  "8mm"
+                ]
+              },
+              "materials": {
+                "correct": [
+                  "Aluminum 6061-T6"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.2 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 858.4
+          },
+          {
+            "file": "cases/mounting_plate_rotated.pdf",
+            "part": "mounting_plate",
+            "condition": "rotated",
+            "exact_match": false,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "80 mm"
+                ],
+                "missed": [
+                  "120 mm",
+                  "8 mm"
+                ],
+                "unexpected": [
+                  "420 mm"
+                ]
+              },
+              "materials": {
+                "correct": [],
+                "missed": [
+                  "Aluminum 6061-T6"
+                ],
+                "unexpected": [
+                  "Auminum 6061-16"
+                ]
+              },
+              "tolerances": {
+                "correct": [],
+                "missed": [
+                  "+/-0.2 mm"
+                ],
+                "unexpected": [
+                  "4/-0.2 mm"
+                ]
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 931.6
+          },
+          {
+            "file": "cases/steel_shaft_clear.pdf",
+            "part": "steel_shaft",
+            "condition": "clear",
+            "exact_match": false,
+            "categories": {
+              "dimensions": {
+                "correct": [],
+                "missed": [
+                  "12 mm",
+                  "75 mm"
+                ],
+                "unexpected": [
+                  "42mm",
+                  "75mm"
+                ]
+              },
+              "materials": {
+                "correct": [],
+                "missed": [
+                  "Steel 1018"
+                ],
+                "unexpected": [
+                  "Steel 1 018"
+                ]
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.1 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 854.8
+          },
+          {
+            "file": "cases/steel_shaft_dim.pdf",
+            "part": "steel_shaft",
+            "condition": "dim",
+            "exact_match": false,
+            "categories": {
+              "dimensions": {
+                "correct": [],
+                "missed": [
+                  "12 mm",
+                  "75 mm"
+                ],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [],
+                "missed": [
+                  "Steel 1018"
+                ],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [],
+                "missed": [
+                  "+/-0.1 mm"
+                ],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 has no readable text after OCR."
+            ],
+            "elapsed_ms": 755.6
+          },
+          {
+            "file": "cases/steel_shaft_blurred.pdf",
+            "part": "steel_shaft",
+            "condition": "blurred",
+            "exact_match": false,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "75 mm"
+                ],
+                "missed": [
+                  "12 mm"
+                ],
+                "unexpected": [
+                  "12mm"
+                ]
+              },
+              "materials": {
+                "correct": [],
+                "missed": [
+                  "Steel 1018"
+                ],
+                "unexpected": [
+                  "Stee! 1018"
+                ]
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.1 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 832.2
+          },
+          {
+            "file": "cases/steel_shaft_rotated.pdf",
+            "part": "steel_shaft",
+            "condition": "rotated",
+            "exact_match": false,
+            "categories": {
+              "dimensions": {
+                "correct": [],
+                "missed": [
+                  "12 mm",
+                  "75 mm"
+                ],
+                "unexpected": [
+                  "42mm",
+                  "75mm"
+                ]
+              },
+              "materials": {
+                "correct": [],
+                "missed": [
+                  "Steel 1018"
+                ],
+                "unexpected": [
+                  "steel 101 8"
+                ]
+              },
+              "tolerances": {
+                "correct": [],
+                "missed": [
+                  "+/-0.1 mm"
+                ],
+                "unexpected": [
+                  "4/-0.4 mm"
+                ]
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 887.1
+          },
+          {
+            "file": "cases/brass_spacer_clear.pdf",
+            "part": "brass_spacer",
+            "condition": "clear",
+            "exact_match": false,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "10 mm"
+                ],
+                "missed": [
+                  "24 mm",
+                  "4 mm"
+                ],
+                "unexpected": [
+                  "24mm",
+                  "4mm"
+                ]
+              },
+              "materials": {
+                "correct": [
+                  "Brass C360"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.1 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 867.5
+          },
+          {
+            "file": "cases/brass_spacer_dim.pdf",
+            "part": "brass_spacer",
+            "condition": "dim",
+            "exact_match": false,
+            "categories": {
+              "dimensions": {
+                "correct": [],
+                "missed": [
+                  "10 mm",
+                  "24 mm",
+                  "4 mm"
+                ],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [],
+                "missed": [
+                  "Brass C360"
+                ],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [],
+                "missed": [
+                  "+/-0.1 mm"
+                ],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 has no readable text after OCR."
+            ],
+            "elapsed_ms": 710.1
+          },
+          {
+            "file": "cases/brass_spacer_blurred.pdf",
+            "part": "brass_spacer",
+            "condition": "blurred",
+            "exact_match": false,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "10 mm",
+                  "24 mm"
+                ],
+                "missed": [
+                  "4 mm"
+                ],
+                "unexpected": [
+                  "4mm"
+                ]
+              },
+              "materials": {
+                "correct": [
+                  "Brass C360"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.1 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 894.0
+          },
+          {
+            "file": "cases/brass_spacer_rotated.pdf",
+            "part": "brass_spacer",
+            "condition": "rotated",
+            "exact_match": false,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "24 mm"
+                ],
+                "missed": [
+                  "10 mm",
+                  "4 mm"
+                ],
+                "unexpected": [
+                  "40 mm",
+                  "4mm"
+                ]
+              },
+              "materials": {
+                "correct": [],
+                "missed": [
+                  "Brass C360"
+                ],
+                "unexpected": [
+                  "Brass c360"
+                ]
+              },
+              "tolerances": {
+                "correct": [],
+                "missed": [
+                  "+/-0.1 mm"
+                ],
+                "unexpected": [
+                  "4/-0.4 mm"
+                ]
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 908.7
+          },
+          {
+            "file": "cases/acrylic_panel_clear.pdf",
+            "part": "acrylic_panel",
+            "condition": "clear",
+            "exact_match": true,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "100 mm",
+                  "200 mm",
+                  "3 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [
+                  "Acrylic PMMA"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.5 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 876.5
+          },
+          {
+            "file": "cases/acrylic_panel_dim.pdf",
+            "part": "acrylic_panel",
+            "condition": "dim",
+            "exact_match": false,
+            "categories": {
+              "dimensions": {
+                "correct": [],
+                "missed": [
+                  "100 mm",
+                  "200 mm",
+                  "3 mm"
+                ],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [],
+                "missed": [
+                  "Acrylic PMMA"
+                ],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [],
+                "missed": [
+                  "+/-0.5 mm"
+                ],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 has no readable text after OCR."
+            ],
+            "elapsed_ms": 747.6
+          },
+          {
+            "file": "cases/acrylic_panel_blurred.pdf",
+            "part": "acrylic_panel",
+            "condition": "blurred",
+            "exact_match": true,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "100 mm",
+                  "200 mm",
+                  "3 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [
+                  "Acrylic PMMA"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.5 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 915.8
+          },
+          {
+            "file": "cases/acrylic_panel_rotated.pdf",
+            "part": "acrylic_panel",
+            "condition": "rotated",
+            "exact_match": false,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "200 mm"
+                ],
+                "missed": [
+                  "100 mm",
+                  "3 mm"
+                ],
+                "unexpected": [
+                  "3mm",
+                  "400 mm"
+                ]
+              },
+              "materials": {
+                "correct": [
+                  "Acrylic PMMA"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.5 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 925.4
+          },
+          {
+            "file": "cases/steel_bracket_clear.pdf",
+            "part": "steel_bracket",
+            "condition": "clear",
+            "exact_match": true,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "10 mm",
+                  "40 mm",
+                  "60 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [
+                  "Stainless Steel 304"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.2 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 835.5
+          },
+          {
+            "file": "cases/steel_bracket_dim.pdf",
+            "part": "steel_bracket",
+            "condition": "dim",
+            "exact_match": false,
+            "categories": {
+              "dimensions": {
+                "correct": [],
+                "missed": [
+                  "10 mm",
+                  "40 mm",
+                  "60 mm"
+                ],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [],
+                "missed": [
+                  "Stainless Steel 304"
+                ],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [],
+                "missed": [
+                  "+/-0.2 mm"
+                ],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 has no readable text after OCR."
+            ],
+            "elapsed_ms": 751.0
+          },
+          {
+            "file": "cases/steel_bracket_blurred.pdf",
+            "part": "steel_bracket",
+            "condition": "blurred",
+            "exact_match": true,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "10 mm",
+                  "40 mm",
+                  "60 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [
+                  "Stainless Steel 304"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.2 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 886.3
+          },
+          {
+            "file": "cases/steel_bracket_rotated.pdf",
+            "part": "steel_bracket",
+            "condition": "rotated",
+            "exact_match": false,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "40 mm",
+                  "60 mm"
+                ],
+                "missed": [
+                  "10 mm"
+                ],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [],
+                "missed": [
+                  "Stainless Steel 304"
+                ],
+                "unexpected": [
+                  "Stainless steel 304"
+                ]
+              },
+              "tolerances": {
+                "correct": [],
+                "missed": [
+                  "+/-0.2 mm"
+                ],
+                "unexpected": [
+                  "4/-0.2 mm"
+                ]
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 907.2
+          }
+        ],
+        "average_elapsed_ms": 848.4,
+        "p95_elapsed_ms": 925.4,
+        "scope": "Synthetic printed scans only; does not establish handwriting or drawing-reading accuracy."
+      },
+      "by_condition": {
+        "blurred": {
+          "exact": 2,
+          "total": 5
+        },
+        "clear": {
+          "exact": 2,
+          "total": 5
+        },
+        "dim": {
+          "exact": 0,
+          "total": 5
+        },
+        "rotated": {
+          "exact": 0,
+          "total": 5
+        }
+      },
+      "paired_changes": {
+        "gained": [],
+        "regressed": [
+          "cases/mounting_plate_clear.pdf",
+          "cases/mounting_plate_dim.pdf",
+          "cases/mounting_plate_blurred.pdf",
+          "cases/steel_shaft_clear.pdf",
+          "cases/steel_shaft_dim.pdf",
+          "cases/steel_shaft_blurred.pdf",
+          "cases/brass_spacer_clear.pdf",
+          "cases/brass_spacer_dim.pdf",
+          "cases/brass_spacer_blurred.pdf",
+          "cases/acrylic_panel_dim.pdf",
+          "cases/acrylic_panel_rotated.pdf",
+          "cases/steel_bracket_dim.pdf",
+          "cases/steel_bracket_rotated.pdf"
+        ]
+      }
+    },
+    "4": {
+      "angle_degrees": 4,
+      "evaluation": {
+        "case_count": 20,
+        "exact_match_cases": 7,
+        "field_precision": 0.882,
+        "field_recall": 0.625,
+        "field_totals": {
+          "expected": 96,
+          "found": 68,
+          "correct": 60
+        },
+        "cases": [
+          {
+            "file": "cases/mounting_plate_clear.pdf",
+            "part": "mounting_plate",
+            "condition": "clear",
+            "exact_match": false,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "120 mm",
+                  "80 mm"
+                ],
+                "missed": [
+                  "8 mm"
+                ],
+                "unexpected": [
+                  "8mm"
+                ]
+              },
+              "materials": {
+                "correct": [
+                  "Aluminum 6061-T6"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.2 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 886.0
+          },
+          {
+            "file": "cases/mounting_plate_dim.pdf",
+            "part": "mounting_plate",
+            "condition": "dim",
+            "exact_match": false,
+            "categories": {
+              "dimensions": {
+                "correct": [],
+                "missed": [
+                  "120 mm",
+                  "8 mm",
+                  "80 mm"
+                ],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [],
+                "missed": [
+                  "Aluminum 6061-T6"
+                ],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [],
+                "missed": [
+                  "+/-0.2 mm"
+                ],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 has no readable text after OCR."
+            ],
+            "elapsed_ms": 783.1
+          },
+          {
+            "file": "cases/mounting_plate_blurred.pdf",
+            "part": "mounting_plate",
+            "condition": "blurred",
+            "exact_match": true,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "120 mm",
+                  "8 mm",
+                  "80 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [
+                  "Aluminum 6061-T6"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.2 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 894.6
+          },
+          {
+            "file": "cases/mounting_plate_rotated.pdf",
+            "part": "mounting_plate",
+            "condition": "rotated",
+            "exact_match": true,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "120 mm",
+                  "8 mm",
+                  "80 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [
+                  "Aluminum 6061-T6"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.2 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 905.0
+          },
+          {
+            "file": "cases/steel_shaft_clear.pdf",
+            "part": "steel_shaft",
+            "condition": "clear",
+            "exact_match": false,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "75 mm"
+                ],
+                "missed": [
+                  "12 mm"
+                ],
+                "unexpected": [
+                  "12mm"
+                ]
+              },
+              "materials": {
+                "correct": [],
+                "missed": [
+                  "Steel 1018"
+                ],
+                "unexpected": [
+                  "Stee! 1018"
+                ]
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.1 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 856.2
+          },
+          {
+            "file": "cases/steel_shaft_dim.pdf",
+            "part": "steel_shaft",
+            "condition": "dim",
+            "exact_match": false,
+            "categories": {
+              "dimensions": {
+                "correct": [],
+                "missed": [
+                  "12 mm",
+                  "75 mm"
+                ],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [],
+                "missed": [
+                  "Steel 1018"
+                ],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [],
+                "missed": [
+                  "+/-0.1 mm"
+                ],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 has no readable text after OCR."
+            ],
+            "elapsed_ms": 764.1
+          },
+          {
+            "file": "cases/steel_shaft_blurred.pdf",
+            "part": "steel_shaft",
+            "condition": "blurred",
+            "exact_match": false,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "12 mm",
+                  "75 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [],
+                "missed": [
+                  "Steel 1018"
+                ],
+                "unexpected": [
+                  "Stee! 1018"
+                ]
+              },
+              "tolerances": {
+                "correct": [],
+                "missed": [
+                  "+/-0.1 mm"
+                ],
+                "unexpected": [
+                  "+/-0,1 mm"
+                ]
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 834.9
+          },
+          {
+            "file": "cases/steel_shaft_rotated.pdf",
+            "part": "steel_shaft",
+            "condition": "rotated",
+            "exact_match": true,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "12 mm",
+                  "75 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [
+                  "Steel 1018"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.1 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 829.4
+          },
+          {
+            "file": "cases/brass_spacer_clear.pdf",
+            "part": "brass_spacer",
+            "condition": "clear",
+            "exact_match": false,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "24 mm",
+                  "4 mm"
+                ],
+                "missed": [
+                  "10 mm"
+                ],
+                "unexpected": [
+                  "10mm"
+                ]
+              },
+              "materials": {
+                "correct": [
+                  "Brass C360"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.1 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 843.5
+          },
+          {
+            "file": "cases/brass_spacer_dim.pdf",
+            "part": "brass_spacer",
+            "condition": "dim",
+            "exact_match": false,
+            "categories": {
+              "dimensions": {
+                "correct": [],
+                "missed": [
+                  "10 mm",
+                  "24 mm",
+                  "4 mm"
+                ],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [],
+                "missed": [
+                  "Brass C360"
+                ],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [],
+                "missed": [
+                  "+/-0.1 mm"
+                ],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 has no readable text after OCR."
+            ],
+            "elapsed_ms": 762.2
+          },
+          {
+            "file": "cases/brass_spacer_blurred.pdf",
+            "part": "brass_spacer",
+            "condition": "blurred",
+            "exact_match": false,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "10 mm",
+                  "24 mm",
+                  "4 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [],
+                "missed": [
+                  "Brass C360"
+                ],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.1 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 871.8
+          },
+          {
+            "file": "cases/brass_spacer_rotated.pdf",
+            "part": "brass_spacer",
+            "condition": "rotated",
+            "exact_match": true,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "10 mm",
+                  "24 mm",
+                  "4 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [
+                  "Brass C360"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.1 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 900.5
+          },
+          {
+            "file": "cases/acrylic_panel_clear.pdf",
+            "part": "acrylic_panel",
+            "condition": "clear",
+            "exact_match": true,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "100 mm",
+                  "200 mm",
+                  "3 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [
+                  "Acrylic PMMA"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.5 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 873.0
+          },
+          {
+            "file": "cases/acrylic_panel_dim.pdf",
+            "part": "acrylic_panel",
+            "condition": "dim",
+            "exact_match": false,
+            "categories": {
+              "dimensions": {
+                "correct": [],
+                "missed": [
+                  "100 mm",
+                  "200 mm",
+                  "3 mm"
+                ],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [],
+                "missed": [
+                  "Acrylic PMMA"
+                ],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [],
+                "missed": [
+                  "+/-0.5 mm"
+                ],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 has no readable text after OCR."
+            ],
+            "elapsed_ms": 760.8
+          },
+          {
+            "file": "cases/acrylic_panel_blurred.pdf",
+            "part": "acrylic_panel",
+            "condition": "blurred",
+            "exact_match": false,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "100 mm",
+                  "3 mm"
+                ],
+                "missed": [
+                  "200 mm"
+                ],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [
+                  "Acrylic PMMA"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [],
+                "missed": [
+                  "+/-0.5 mm"
+                ],
+                "unexpected": [
+                  "+/-0,5 mm"
+                ]
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 833.0
+          },
+          {
+            "file": "cases/acrylic_panel_rotated.pdf",
+            "part": "acrylic_panel",
+            "condition": "rotated",
+            "exact_match": true,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "100 mm",
+                  "200 mm",
+                  "3 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [
+                  "Acrylic PMMA"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.5 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 903.9
+          },
+          {
+            "file": "cases/steel_bracket_clear.pdf",
+            "part": "steel_bracket",
+            "condition": "clear",
+            "exact_match": false,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "10 mm",
+                  "40 mm",
+                  "60 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [],
+                "missed": [
+                  "Stainless Steel 304"
+                ],
+                "unexpected": [
+                  "Stainless Stee! 304"
+                ]
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.2 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 905.2
+          },
+          {
+            "file": "cases/steel_bracket_dim.pdf",
+            "part": "steel_bracket",
+            "condition": "dim",
+            "exact_match": false,
+            "categories": {
+              "dimensions": {
+                "correct": [],
+                "missed": [
+                  "10 mm",
+                  "40 mm",
+                  "60 mm"
+                ],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [],
+                "missed": [
+                  "Stainless Steel 304"
+                ],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [],
+                "missed": [
+                  "+/-0.2 mm"
+                ],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 has no readable text after OCR."
+            ],
+            "elapsed_ms": 727.5
+          },
+          {
+            "file": "cases/steel_bracket_blurred.pdf",
+            "part": "steel_bracket",
+            "condition": "blurred",
+            "exact_match": false,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "10 mm",
+                  "40 mm"
+                ],
+                "missed": [
+                  "60 mm"
+                ],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [
+                  "Stainless Steel 304"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [],
+                "missed": [
+                  "+/-0.2 mm"
+                ],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 842.7
+          },
+          {
+            "file": "cases/steel_bracket_rotated.pdf",
+            "part": "steel_bracket",
+            "condition": "rotated",
+            "exact_match": true,
+            "categories": {
+              "dimensions": {
+                "correct": [
+                  "10 mm",
+                  "40 mm",
+                  "60 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "materials": {
+                "correct": [
+                  "Stainless Steel 304"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "tolerances": {
+                "correct": [
+                  "+/-0.2 mm"
+                ],
+                "missed": [],
+                "unexpected": []
+              },
+              "model_numbers": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "ratings": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              },
+              "warning_labels": {
+                "correct": [],
+                "missed": [],
+                "unexpected": []
+              }
+            },
+            "warnings": [
+              "Page 1 used OCR; verify all values against the image."
+            ],
+            "elapsed_ms": 926.6
+          }
+        ],
+        "average_elapsed_ms": 845.2,
+        "p95_elapsed_ms": 905.2,
+        "scope": "Synthetic printed scans only; does not establish handwriting or drawing-reading accuracy."
+      },
+      "by_condition": {
+        "blurred": {
+          "exact": 1,
+          "total": 5
+        },
+        "clear": {
+          "exact": 1,
+          "total": 5
+        },
+        "dim": {
+          "exact": 0,
+          "total": 5
+        },
+        "rotated": {
+          "exact": 5,
+          "total": 5
+        }
+      },
+      "paired_changes": {
+        "gained": [
+          "cases/mounting_plate_rotated.pdf",
+          "cases/steel_shaft_rotated.pdf",
+          "cases/brass_spacer_rotated.pdf"
+        ],
+        "regressed": [
+          "cases/mounting_plate_clear.pdf",
+          "cases/mounting_plate_dim.pdf",
+          "cases/steel_shaft_clear.pdf",
+          "cases/steel_shaft_dim.pdf",
+          "cases/steel_shaft_blurred.pdf",
+          "cases/brass_spacer_clear.pdf",
+          "cases/brass_spacer_dim.pdf",
+          "cases/brass_spacer_blurred.pdf",
+          "cases/acrylic_panel_dim.pdf",
+          "cases/acrylic_panel_blurred.pdf",
+          "cases/steel_bracket_clear.pdf",
+          "cases/steel_bracket_dim.pdf",
+          "cases/steel_bracket_blurred.pdf"
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "Synthetic printed sheets have one known 4-degree rotation magnitude.",
+    "Fixed rotation is not an automatic angle detector or a general deskew algorithm.",
+    "No claims about real engineering drawings or handwriting; verify measurements by eye."
+  ]
+}

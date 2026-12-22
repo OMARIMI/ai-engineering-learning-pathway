@@ -17,6 +17,14 @@ Read [`REPORT.md`](REPORT.md) for the measured comparison and [`results.json`](r
 
 ## Result and next experiment
 
-In the first run, baseline was 17/20 exact, sparse-text mode 16/20, and high resolution 16/20. Neither setting improved rotated-case accuracy. Keep baseline PSM 6 at 200 DPI for this synthetic dataset. A separate future experiment could test actual image deskewing with the same manifest, recording both gains and regressions. This result does not establish performance on real drawings or faint handwriting.
+In the first run, baseline was 17/20 exact, sparse-text mode 16/20, and high resolution 16/20. Neither setting improved rotated-case accuracy. Keep baseline PSM 6 at 200 DPI for this synthetic dataset.
+
+## Fixed rotation follow-up
+
+```powershell
+.\.venv\Scripts\python.exe -m research.deskew
+```
+
+The [rotation report](DESKEW_REPORT.md) compares no rotation, -4 degrees, and +4 degrees on **all** 20 samples; it never chooses an angle using the expected answers. On the first run, +4 degrees recovered all five tilted samples, but only 7/20 cases matched exactly overall. Blind rotation is therefore unsuitable as a default. The next experiment should estimate the page's text angle from image evidence before choosing whether to rotate, with a fallback that leaves uncertain pages unchanged. Neither experiment establishes performance on real drawings or faint handwriting.
 
 AI assistance helped implement the experiment. The hypothesis, metrics, raw case-level results, and known limits are saved so the work can be checked and rerun.

@@ -6,9 +6,34 @@ import unittest
 from inspector import inspect_pdf
 from inspector.ocr import find_tesseract, ocr_page
 from research.evaluate import compare, dataset_hash, markdown_report
+from research.deskew import compare_rotations, markdown_report as deskew_report
 
 
 class ResearchTests(unittest.TestCase):
+    def test_fixed_rotation_comparison_tracks_gains_and_regressions(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "clear.pdf").write_bytes(b"clear")
+            (root / "rotated.pdf").write_bytes(b"rotated")
+            manifest = root / "manifest.json"
+            manifest.write_text(json.dumps({"cases": [
+                {"file": "clear.pdf", "part": "one", "condition": "clear",
+                 "expected": {"materials": ["Steel"]}},
+                {"file": "rotated.pdf", "part": "two", "condition": "rotated",
+                 "expected": {"materials": ["Brass"]}}]}), encoding="utf-8")
+
+            def fake_inspect(pdf, use_ocr, ocr_rotation):
+                self.assertTrue(use_ocr)
+                value = ("Steel" if ocr_rotation == 0 else "Wrong") if pdf.name == "clear.pdf" else (
+                    "Brass" if ocr_rotation == -4 else "Wrong")
+                return {"fields": {"materials": [{"value": value}]}, "warnings": []}
+
+            result = compare_rotations(manifest, inspect=fake_inspect)
+            self.assertEqual(result["runs"]["-4"]["paired_changes"]["gained"], ["rotated.pdf"])
+            self.assertEqual(result["runs"]["-4"]["paired_changes"]["regressed"], ["clear.pdf"])
+            self.assertEqual(result["runs"]["-4"]["by_condition"]["rotated"]["exact"], 1)
+            self.assertIn("Keep the original setting", deskew_report(result))
+
     def test_paired_comparison_detects_gain_without_changing_truth(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -46,6 +71,8 @@ class ResearchTests(unittest.TestCase):
                 dataset_hash(manifest)
         with self.assertRaisesRegex(ValueError, "settings"):
             ocr_page(Path("unused.pdf"), 0, "unused", dpi=90, psm=6)
+        with self.assertRaisesRegex(ValueError, "rotation"):
+            ocr_page(Path("unused.pdf"), 0, "unused", rotation=40)
 
     def test_real_ocr_setting_keeps_page_evidence(self):
         if find_tesseract() is None:
