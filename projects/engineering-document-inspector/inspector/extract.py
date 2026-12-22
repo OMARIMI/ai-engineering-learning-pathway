@@ -43,7 +43,7 @@ def _add(items: list[dict], value: str, page: int, line: str,
 
 def inspect_pdf(
     path: str | Path, use_ocr: bool = False, show_ocr_text: bool = False,
-    include_text: bool = False,
+    include_text: bool = False, ocr_dpi: int = 200, ocr_psm: int = 6,
 ) -> dict:
     """Return explicitly visible candidates; never infer missing fields."""
     pdf_path = Path(path)
@@ -58,6 +58,8 @@ def inspect_pdf(
         raise RuntimeError(
             "OCR requested but Tesseract was not found. Install Tesseract OCR first."
         )
+    if use_ocr and (not 100 <= ocr_dpi <= 600 or ocr_psm not in (6, 11)):
+        raise ValueError("OCR settings require DPI 100-600 and PSM 6 or 11")
     found: dict[str, list[dict]] = {
         "dimensions": [],
         "materials": [],
@@ -76,7 +78,11 @@ def inspect_pdf(
         method = "pdf_text"
         if not text.strip():
             if use_ocr:
-                text = ocr_page(pdf_path, page_number - 1, ocr_exe)
+                if ocr_dpi == 200 and ocr_psm == 6:
+                    text = ocr_page(pdf_path, page_number - 1, ocr_exe)
+                else:
+                    text = ocr_page(pdf_path, page_number - 1, ocr_exe,
+                                    dpi=ocr_dpi, psm=ocr_psm)
                 method = "ocr"
                 if show_ocr_text:
                     ocr_text.append({"page": page_number, "text": text})

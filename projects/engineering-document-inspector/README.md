@@ -89,6 +89,10 @@ The scanned copy may collapse `2 A` to `2A`; the literal OCR output is retained 
 python -m inspector sample/scanned_table_diagram.pdf --ocr
 ```
 
+## Module 9 research
+
+The reproducible [OCR settings comparison](research/README.md) reruns the 20 synthetic scans under three fixed Tesseract settings, saves case-level metrics and a dataset hash, and reports paired gains/regressions. The first run found no improvement over the 200 DPI / PSM 6 baseline: 17/20 exact versus 16/20 for both alternatives. Run `python -m research.evaluate` to reproduce it locally. The report is an experiment on printed synthetic scans, not a claim about reading real drawings.
+
 ## Test
 
 ```powershell
