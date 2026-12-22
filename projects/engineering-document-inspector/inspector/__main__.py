@@ -31,6 +31,7 @@ def main() -> int:
     parser.add_argument("--model", default="qwen3-vl:4b-instruct", help="Local Ollama vision model")
     parser.add_argument("--include-text", action="store_true", help="Include full page text in JSON (text/OCR modes)")
     parser.add_argument("--timing", action="store_true", help="Include elapsed processing time in milliseconds")
+    parser.add_argument("--auto-deskew", action="store_true", help="Experimental local tilt estimate before OCR")
     args = parser.parse_args()
     if args.show_ocr_text and not (args.ocr or args.pdf.suffix.lower() in IMAGE_SUFFIXES):
         parser.error("--show-ocr-text requires --ocr or an image input")
@@ -40,17 +41,20 @@ def main() -> int:
         parser.error("--crop-top requires --vision")
     if args.include_text and args.vision:
         parser.error("--include-text cannot be combined with --vision")
+    if args.auto_deskew and (args.vision or not (args.ocr or args.pdf.suffix.lower() in IMAGE_SUFFIXES)):
+        parser.error("--auto-deskew requires --ocr or an image input, and cannot use --vision")
     try:
         started = perf_counter()
         if args.vision:
             result = inspect_vision_page(args.pdf, args.page, args.crop_top, args.model)
         elif args.pdf.suffix.lower() in IMAGE_SUFFIXES:
             result = inspect_image(args.pdf, show_ocr_text=args.show_ocr_text,
-                                   include_text=args.include_text)
+                                   include_text=args.include_text, auto_deskew=args.auto_deskew)
         else:
             result = inspect_pdf(
                 args.pdf, use_ocr=args.ocr, show_ocr_text=args.show_ocr_text,
                 include_text=args.include_text,
+                auto_deskew=args.auto_deskew,
             )
         if args.timing:
             result["elapsed_ms"] = round((perf_counter() - started) * 1000, 1)

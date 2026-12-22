@@ -93,7 +93,9 @@ python -m inspector sample/scanned_table_diagram.pdf --ocr
 
 The reproducible [OCR settings comparison](research/README.md) reruns the 20 synthetic scans under three fixed Tesseract settings, saves case-level metrics and a dataset hash, and reports paired gains/regressions. The first run found no improvement over the 200 DPI / PSM 6 baseline: 17/20 exact versus 16/20 for both alternatives. Run `python -m research.evaluate` to reproduce it locally. The report is an experiment on printed synthetic scans, not a claim about reading real drawings.
 
-The [fixed rotation follow-up](research/DESKEW_REPORT.md) runs 0, -4, and +4 degree render rotations on every scan. A +4 degree render recovered 5/5 tilted synthetic cases but regressed other pages, reaching only 7/20 overall. Run `python -m research.deskew` to repeat it. Automatic angle detection remains future work; the normal inspector still uses zero rotation.
+The [fixed rotation follow-up](research/DESKEW_REPORT.md) runs 0, -4, and +4 degree render rotations on every scan. A +4 degree render recovered 5/5 tilted synthetic cases but regressed other pages, reaching only 7/20 overall. Run `python -m research.deskew` to repeat it. General angle detection remains future work; the normal inspector still uses zero rotation.
+
+An [experimental automatic tilt detector](research/AUTO_DESKEW_REPORT.md) now chooses among -4, 0, and +4 degrees using pixel alignment before OCR. It improved exact matches from 17/20 to 19/20 on the same synthetic set, with no regressions there. Use `python -m inspector scan.pdf --ocr --auto-deskew` or `python -m inspector image.png --auto-deskew`; the selected rotation appears in `deskew_pages`. This is optional and unvalidated on held-out real scans. The normal inspector still uses zero rotation.
 
 ## Test
 

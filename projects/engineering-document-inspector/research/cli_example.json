@@ -1,0 +1,70 @@
+{
+  "source_file": "mounting_plate_rotated.pdf",
+  "page_count": 1,
+  "fields": {
+    "dimensions": [
+      {
+        "value": "120 mm",
+        "page": 1,
+        "supporting_text": "Overall length: 120 mm",
+        "confidence": null,
+        "unit": "mm",
+        "method": "ocr"
+      },
+      {
+        "value": "80 mm",
+        "page": 1,
+        "supporting_text": "Width: 80 mm",
+        "confidence": null,
+        "unit": "mm",
+        "method": "ocr"
+      },
+      {
+        "value": "8 mm",
+        "page": 1,
+        "supporting_text": "Hole diameter: 8 mm",
+        "confidence": null,
+        "unit": "mm",
+        "method": "ocr"
+      }
+    ],
+    "materials": [
+      {
+        "value": "Aluminum 6061-T6",
+        "page": 1,
+        "supporting_text": "Material: Aluminum 6061-T6",
+        "confidence": null,
+        "method": "ocr"
+      }
+    ],
+    "tolerances": [
+      {
+        "value": "+/-0.2 mm",
+        "page": 1,
+        "supporting_text": "General tolerance: +/-0.2 mm",
+        "confidence": null,
+        "method": "ocr"
+      }
+    ],
+    "model_numbers": null,
+    "ratings": null,
+    "warning_labels": null
+  },
+  "warnings": [
+    "Page 1 used experimental +4-degree deskew; verify against the image.",
+    "Page 1 used OCR; verify all values against the image."
+  ],
+  "unclear_fields": [],
+  "deskew_pages": [
+    {
+      "page": 1,
+      "rotation": 4,
+      "scores": {
+        "-4": 8752,
+        "0": 23024,
+        "4": 35842
+      },
+      "reason": "row alignment"
+    }
+  ]
+}

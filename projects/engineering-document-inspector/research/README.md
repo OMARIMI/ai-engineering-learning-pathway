@@ -27,4 +27,15 @@ In the first run, baseline was 17/20 exact, sparse-text mode 16/20, and high res
 
 The [rotation report](DESKEW_REPORT.md) compares no rotation, -4 degrees, and +4 degrees on **all** 20 samples; it never chooses an angle using the expected answers. On the first run, +4 degrees recovered all five tilted samples, but only 7/20 cases matched exactly overall. Blind rotation is therefore unsuitable as a default. The next experiment should estimate the page's text angle from image evidence before choosing whether to rotate, with a fallback that leaves uncertain pages unchanged. Neither experiment establishes performance on real drawings or faint handwriting.
 
+## Automatic tilt selection follow-up
+
+The [pixel-only detector](AUTO_DESKEW_REPORT.md) scores row alignment at -4, 0, and +4 degrees and leaves a page unchanged unless a rotated score beats zero by at least 8%. It uses no expected answers to choose a correction. On this same exploratory set, it improved 17/20 to 19/20 exact cases and left all 15 unrotated scans unchanged. One tilted sheet was not corrected. The setting is **optional** because the test set influenced its design; separate held-out scans are needed before enabling it by default.
+
+```powershell
+.\.venv\Scripts\python.exe -m research.auto_deskew
+.\.venv\Scripts\python.exe -m inspector evaluation\cases\mounting_plate_rotated.pdf --ocr --auto-deskew
+```
+
+The CLI reports the selected angle in `deskew_pages`. Synthetic candidates still require visual verification. For a PNG or JPEG, `--auto-deskew` works without the `--ocr` flag because image input uses local OCR automatically.
+
 AI assistance helped implement the experiment. The hypothesis, metrics, raw case-level results, and known limits are saved so the work can be checked and rerun.
